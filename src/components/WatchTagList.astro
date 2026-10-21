@@ -1,0 +1,86 @@
+---
+// The watch's list of tags after Yes, drawn rather than captured. A group opens to its own tags.
+const rows = [
+  { tag: 'flip trick', group: true },
+  { tag: 'ollie' },
+  { tag: 'grind', group: true },
+  { tag: 'bail' },
+  { tag: 'ramp' },
+];
+---
+
+<div class="mock" role="img" aria-label="The watch's list of tags: flip trick and grind open to more tags, then ollie, bail and ramp">
+  <div class="top" aria-hidden="true">
+    <span class="title">Tag clip</span>
+    <span class="plus">+</span>
+  </div>
+  <ul aria-hidden="true">
+    {
+      rows.map((row) => (
+        <li>
+          <span>{row.tag}</span>
+          {row.group && <span class="chevron">›</span>}
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .mock {
+    container-type: inline-size;
+    height: 100%;
+    padding: 7cqw 5cqw 0;
+    font-family: var(--font);
+    color: #fff;
+    overflow: hidden;
+  }
+
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4cqw;
+  }
+
+  .title {
+    font-size: 9cqw;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .plus {
+    display: grid;
+    place-items: center;
+    width: 14cqw;
+    height: 14cqw;
+    border-radius: 50%;
+    background: #2c2c2e;
+    font-size: 9cqw;
+    line-height: 1;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 3cqw;
+  }
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 17cqw;
+    padding: 0 6cqw;
+    border-radius: 6cqw;
+    background: #222224;
+    font-size: 8cqw;
+  }
+
+  .chevron {
+    color: #8e8e93;
+    font-size: 10cqw;
+  }
+</style>

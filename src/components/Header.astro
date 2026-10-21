@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import icon from '../assets/icon.png';
+import { site, url } from '../site';
+import AppStoreButton from './AppStoreButton.astro';
+---
+
+<header class="header">
+  <div class="wrap bar">
+    <a class="brand" href={url()}>
+      <Image src={icon} alt="" width={36} height={36} class="logo" loading="eager" />
+      <span>{site.name}</span>
+    </a>
+    <nav aria-label="Main">
+      <a href={url('#how')}>How it works</a>
+      <a href={url('#features')}>Features</a>
+      <a href={url('#pro')}>Pro</a>
+      <a href={url('#faq')}>FAQ</a>
+    </nav>
+    <AppStoreButton compact />
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(10, 10, 11, 0.72);
+    backdrop-filter: saturate(180%) blur(18px);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: 64px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .brand :global(.logo) {
+    border-radius: 9px;
+  }
+
+  nav {
+    display: flex;
+    gap: 22px;
+    margin-left: auto;
+    font-size: 0.95rem;
+  }
+
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    color: var(--text);
+  }
+
+  @media (max-width: 760px) {
+    nav {
+      display: none;
+    }
+
+    .bar > :global(:last-child) {
+      margin-left: auto;
+    }
+  }
+</style>

@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+
+// TODO before launch: the date this policy takes effect, and `contactEmail` in src/site.ts.
+const updated = 'October 2026';
+---
+
+<Base title="Privacy" description="WatchIt collects no data. Your clips stay on your iPhone and in your Photos.">
+  <article class="wrap policy">
+    <p class="eyebrow">Privacy</p>
+    <h1>WatchIt collects nothing.</h1>
+    <p class="lede">
+      No account, no ads, no analytics, no tracking. Nothing you film, save or tag is sent to us or to anyone else.
+    </p>
+
+    <h2>What WatchIt uses, and why</h2>
+    <dl>
+      <dt>Camera and microphone</dt>
+      <dd>
+        To film with sound. While you record, WatchIt keeps the session on your iPhone so any moment can be saved. When
+        you stop, you choose whether to save the full video to Photos or delete it.
+      </dd>
+
+      <dt>Photos</dt>
+      <dd>
+        Clips you save, and edits you make, are added to your Photos library. The editor reads your clips from Photos to
+        show them. WatchIt only deletes something from Photos when you ask it to, and iOS asks you to confirm first.
+      </dd>
+
+      <dt>Apple Watch</dt>
+      <dd>
+        Your iPhone and Apple Watch talk to each other directly, using Apple’s own connection between them, to save clips
+        and to show you a preview of each one.
+      </dd>
+
+      <dt>Health</dt>
+      <dd>
+        The watch app starts a workout session only so it stays on screen while you film. It reads no health data, and no
+        workout is saved to the Health app.
+      </dd>
+
+      <dt>Tags, stars and session names</dt>
+      <dd>Kept on your iPhone, in WatchIt’s own storage. They’re removed if you delete the app.</dd>
+    </dl>
+
+    <h2>iCloud</h2>
+    <p>
+      If you use iCloud Photos, Apple keeps your Photos library in iCloud as it always does, and that includes the clips
+      WatchIt saves. WatchIt itself doesn’t use iCloud or any other online service.
+    </p>
+
+    <h2>Children</h2>
+    <p>WatchIt collects no information from anyone, children included.</p>
+
+    <h2>Questions</h2>
+    <p>Write to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
+
+    <p class="updated">Last updated {updated}.</p>
+  </article>
+</Base>
+
+<style>
+  .policy {
+    width: min(720px, 100% - 32px);
+    padding: clamp(56px, 9vw, 104px) 0 clamp(72px, 10vw, 120px);
+    display: grid;
+    gap: 18px;
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+  }
+
+  h2 {
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+    margin-top: 28px;
+  }
+
+  p:not(.eyebrow),
+  dd {
+    color: var(--muted);
+  }
+
+  dl {
+    margin: 0;
+    display: grid;
+    gap: 6px;
+  }
+
+  dt {
+    font-weight: 650;
+    margin-top: 14px;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  a {
+    color: var(--warm-1);
+  }
+
+  .updated {
+    margin-top: 28px;
+    font-size: 0.9rem;
+    color: var(--faint);
+  }
+</style>

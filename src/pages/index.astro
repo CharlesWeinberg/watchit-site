@@ -1,0 +1,706 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Feature from '../components/Feature.astro';
+import Phone from '../components/Phone.astro';
+import Watch from '../components/Watch.astro';
+import WatchTagOffer from '../components/WatchTagOffer.astro';
+import WatchTagList from '../components/WatchTagList.astro';
+import AppStoreButton from '../components/AppStoreButton.astro';
+import { url } from '../site';
+
+import icon from '../assets/icon.png';
+import cameraRecording from '../assets/shots/camera-recording.jpg';
+import cameraReady from '../assets/shots/camera-ready.jpg';
+import review from '../assets/shots/review.jpg';
+import reviewDone from '../assets/shots/review-done.jpg';
+import edit from '../assets/shots/edit.jpg';
+import clip from '../assets/shots/clip.jpg';
+import autoEdit from '../assets/shots/auto-edit.jpg';
+import autoEditMade from '../assets/shots/auto-edit-made.jpg';
+import sessions from '../assets/shots/sessions.jpg';
+import clipsByTag from '../assets/shots/clips-by-tag.jpg';
+import watchSave from '../assets/shots/watch-save.png';
+import watchSaved from '../assets/shots/watch-saved.png';
+import watchReview from '../assets/shots/watch-review.png';
+import watchLonger from '../assets/shots/watch-longer.png';
+
+const steps = [
+  {
+    title: 'Press record',
+    text: 'Prop your iPhone up and start recording. WatchIt keeps the whole session as it goes.',
+  },
+  {
+    title: 'Tap your watch',
+    text: 'Something great just happened? One tap saves the last 10 seconds, or however long you like, from 5 to 60.',
+  },
+  {
+    title: 'Keep the good ones',
+    text: 'The clip is on your wrist in about 3 seconds. Keep it, bin it, or fix its length on the spot.',
+  },
+];
+
+const details = [
+  {
+    title: 'Your Photos stay yours',
+    text: 'The editor reads your clips straight from Photos and never deletes anything there unless you ask it to.',
+  },
+  {
+    title: 'Music keeps playing',
+    text: 'Your music carries on in your AirPods while you film. Clips get their sound from the iPhone’s own microphone.',
+  },
+  {
+    title: 'Screen off, still recording',
+    text: 'Turn the screen dark while WatchIt keeps filming, by hand or after a few seconds untouched. A tap brings it back.',
+  },
+  {
+    title: 'Heat warnings',
+    text: 'If your iPhone gets hot in the sun, your watch taps your wrist and says so, before iOS shuts the camera off.',
+  },
+  {
+    title: 'Storage warnings',
+    text: 'Warned when about 10 and 2 minutes of space are left. Even when the phone is full, saving clips still works.',
+  },
+  {
+    title: 'Hold it any way',
+    text: 'The controls turn to stay upright, and the picture stays level however the phone is held, even with rotation lock on.',
+  },
+  {
+    title: 'Keep the full video',
+    text: 'When you stop, save the whole recording to Photos as well as your clips, or delete it and free the space.',
+  },
+  {
+    title: 'Edit while you record',
+    text: 'Open the editor mid-session. Recording carries on behind it, and new saves from your watch keep arriving.',
+  },
+  {
+    title: 'No account, no tracking',
+    text: 'No sign-up, no ads, no analytics. Your clips stay on your iPhone and in your Photos.',
+  },
+];
+
+const plans = [
+  { feature: 'Rolling recording and saving from your watch', free: true, pro: true },
+  { feature: 'Review clips on your watch: keep, discard, fix the length', free: true, pro: true },
+  { feature: 'Stars, tags and tag groups', free: true, pro: true },
+  { feature: 'Review in the editor, trim, slow motion, cut out parts', free: true, pro: true },
+  { feature: 'Sessions, search and Clips by Tag', free: true, pro: true },
+  { feature: 'Make and save your own edits', free: 'With a small WatchIt mark', pro: 'No mark' },
+  { feature: 'Auto Edit', free: false, pro: true },
+  { feature: 'Clean up copies', free: false, pro: true },
+];
+
+const faqs = [
+  {
+    q: 'Do I need an Apple Watch?',
+    a: 'The watch is what lets you save without going back to your phone, so WatchIt is made for iPhone and Apple Watch together. You can also save from the iPhone itself: while it’s recording, its Save button keeps the last few seconds.',
+  },
+  {
+    q: 'Is it only for skateboarding?',
+    a: 'No. Tags are whatever you want them to be, and Auto Edit finds the moment by listening for sudden sounds (a landing, a hit, a cheer) and watching for movement, so it works for any sport or anything else worth catching.',
+  },
+  {
+    q: 'Where do my videos go?',
+    a: 'Into your Photos library, like any video you film. WatchIt has no account and sends nothing anywhere: your iPhone and Apple Watch talk to each other directly.',
+  },
+  {
+    q: 'How does it save something that already happened?',
+    a: 'While you’re recording, WatchIt keeps the whole session on your iPhone. A save takes the last few seconds of it and puts them in Photos. When you stop, you choose whether to keep the full video or free the space.',
+  },
+  {
+    q: 'What does Pro add?',
+    a: 'Auto Edit, which makes the edit for you; Clean up copies, which finds clips saved twice; and edits saved without the small WatchIt mark. Everything else is free.',
+  },
+  {
+    q: 'What do I need?',
+    a: 'An iPhone with iOS 17 or later. To save from your wrist, an Apple Watch with watchOS 10 or later.',
+  },
+];
+---
+
+<Base>
+  <section class="hero">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap hero-copy">
+      <Image src={icon} alt="" width={96} height={96} class="hero-icon" loading="eager" />
+      <p class="eyebrow">For iPhone and Apple Watch</p>
+      <h1>Always rolling.<br /><span class="warm-text">Keep the good ones.</span></h1>
+      <p class="lede">
+        Your iPhone films the whole session. When something great happens, tap your Apple Watch and the last few seconds
+        are saved. Nothing to scrub through later, and no more missing it because you hit record too late.
+      </p>
+      <div class="actions">
+        <AppStoreButton />
+        <a class="button ghost" href="#how">See how it works</a>
+      </div>
+    </div>
+    <div class="wrap hero-devices">
+      <div class="hero-phone">
+        <Phone landscape eager src={cameraRecording} alt="WatchIt recording a skateboarder mid-trick, with Save and the buffer on screen" />
+      </div>
+      <div class="hero-watch">
+        <Watch src={watchSave} alt="The watch app's big Save button" />
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2 class="section-title">Film. Tap. Keep.</h2>
+      <ol class="steps">
+        {
+          steps.map((step, index) => (
+            <li class="step reveal">
+              <span class="number">{index + 1}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <div id="features">
+    <Feature eyebrow="Apple Watch" title="Save from your wrist.">
+      <p class="lede">No running back to the phone. The big button on your watch saves what just happened, and a tap on your wrist tells you it worked.</p>
+      <ul class="points">
+        <li><strong>One big button</strong> saves the last 10 seconds, or however long you like. If the phone is set up but not recording yet, the same button starts it.</li>
+        <li><strong>Set the length on your wrist</strong> before you save.</li>
+        <li><strong>Always on screen</strong> while you film, so the button is there the moment you need it.</li>
+        <li><strong>Out of range?</strong> The watch keeps sending the save while you move closer to your iPhone.</li>
+      </ul>
+      <Fragment slot="visual">
+        <div class="watch-pair">
+          <Watch src={watchSave} alt="Save 10 s on the watch" />
+          <Watch src={watchSaved} alt="Saved, on the watch" />
+        </div>
+      </Fragment>
+    </Feature>
+
+    <Feature eyebrow="Review on the watch" title="Watch it back before you keep it." flip>
+      <p class="lede">The clip plays on your wrist a few seconds after you tap. Happy with it? Keep. Not quite? Fix it there and then.</p>
+      <ul class="points">
+        <li><strong>Too short? Too long?</strong> Change the length with − and +, as far back as your iPhone filmed.</li>
+        <li><strong>Ends a beat early?</strong> One tap puts the last few seconds back on.</li>
+        <li><strong>Keep or Discard.</strong> Your iPhone holds the clip until you decide, so only the good ones reach Photos.</li>
+      </ul>
+      <Fragment slot="visual">
+        <div class="watch-pair">
+          <Watch src={watchReview} alt="A clip playing on the watch with Discard, +4s and Keep" />
+          <Watch src={watchLonger} alt="Making the clip longer on the watch" />
+        </div>
+      </Fragment>
+    </Feature>
+
+    <Feature eyebrow="Stars and tags" title="Rate it and tag it in a tap.">
+      <p class="lede">Right after Keep, your watch asks how good it was and what it was. Answer in a tap, or ignore it and it goes away by itself.</p>
+      <ul class="points">
+        <li><strong>One to three stars</strong>, straight from your wrist.</li>
+        <li><strong>One tap tags the clip.</strong> The tags you use most come first.</li>
+        <li><strong>Groups keep tricks tidy:</strong> flip trick opens kickflip, heelflip, tre flip and more.</li>
+        <li><strong>New tag?</strong> Say it, scribble it or type it, and it’s offered from then on.</li>
+      </ul>
+      <Fragment slot="visual">
+        <div class="watch-pair">
+          <Watch><WatchTagOffer /></Watch>
+          <Watch><WatchTagList /></Watch>
+        </div>
+      </Fragment>
+    </Feature>
+
+    <Feature eyebrow="iPhone camera" title="A camera that never misses." flip>
+      <p class="lede">Set it up once and forget it. WatchIt keeps rolling, and stays out of the way.</p>
+      <ul class="points">
+        <li><strong>Any moment, saved.</strong> The whole session is kept while you film, so nothing is lost before the tap.</li>
+        <li><strong>Clips from 5 to 60 seconds</strong>, ending at the tap or a few seconds before it.</li>
+        <li><strong>Ultra wide, wide or front camera</strong>, at up to 240 frames a second for slow motion.</li>
+        <li><strong>Sessions.</strong> Start a new one with a name, or carry on yesterday’s.</li>
+      </ul>
+      <Fragment slot="visual">
+        <div class="stack">
+          <Phone landscape src={cameraReady} alt="The camera ready to record, with the 1x and 0.5x lenses, the session and the Editor" />
+        </div>
+      </Fragment>
+    </Feature>
+
+    <Feature eyebrow="Review" title="Go through every clip, one at a time.">
+      <p class="lede">Open the editor and your new clips are waiting. Each one plays big, with everything you need right under it.</p>
+      <ul class="points">
+        <li><strong>Find the moment.</strong> Drag along the strip to go through the clip.</li>
+        <li><strong>Trim</strong> with the yellow handles, and slow it down if you filmed at 60 fps or more.</li>
+        <li><strong>Stars and tags</strong> as big buttons, a tap each.</li>
+        <li><strong>Mark the moment</strong>, so Auto Edit knows exactly where the action is.</li>
+        <li><strong>Keep it or leave it out</strong>, and the next one plays.</li>
+      </ul>
+      <Fragment slot="visual">
+        <div class="phone-pair">
+          <Phone src={review} alt="Reviewing a clip: the skater mid-air, the trim strip, three stars and tags" />
+          <Phone src={reviewDone} alt="All six clips reviewed: four kept, two left out" class="back" />
+        </div>
+      </Fragment>
+    </Feature>
+
+    <Feature eyebrow="Editor" title="Put it together yourself." flip>
+      <p class="lede">A simple editor that does what you need and nothing you don’t.</p>
+      <ul class="points">
+        <li><strong>Pick, order, preview.</strong> Tick clips in or out, drag them into order, and watch the whole edit.</li>
+        <li><strong>Trim, slow down, or cut out the best part</strong> as a clip of its own.</li>
+        <li><strong>Bring in more:</strong> videos from Photos, or the best clips from other sessions.</li>
+        <li><strong>Save to Photos and share</strong> wherever you post.</li>
+      </ul>
+      <Fragment slot="visual">
+        <div class="phone-pair">
+          <Phone src={edit} alt="The edit: a preview with the list of clips under it" />
+          <Phone src={clip} alt="One clip: trim handles, the moment, speed and Add part as new clip" class="back" />
+        </div>
+      </Fragment>
+    </Feature>
+
+    <Feature id="auto-edit" eyebrow="Auto Edit" title="Or let WatchIt make the edit." pro>
+      <p class="lede">Pick a kind of edit and a length. WatchIt finds the moment in every clip and puts the best together.</p>
+      <ul class="points">
+        <li><strong>Highlights, Best rated, By tag, Whole session or Random mix</strong>, about 30 seconds, a minute or any length.</li>
+        <li><strong>It finds the moment</strong> by listening for the landing, the hit or the cheer, and watching for movement.</li>
+        <li><strong>Choose how much to keep</strong> around it, and see it on your own clips before you make the edit.</li>
+        <li><strong>It learns your timing</strong> from the moments you mark.</li>
+        <li><strong>Not happy?</strong> Make another, or go back to the edit you had.</li>
+      </ul>
+      <Fragment slot="visual">
+        <div class="phone-pair">
+          <Phone src={autoEdit} alt="Auto Edit's choices: Highlights, Best rated, By tag, Whole session, Random mix" />
+          <Phone src={autoEditMade} alt="An auto edit made, with Discard, Make Another and Keep" class="back" />
+        </div>
+      </Fragment>
+    </Feature>
+
+    <Feature eyebrow="Sessions and tags" title="Every clip, easy to find." flip>
+      <p class="lede">Clips are grouped by session and found by tag, however many you keep.</p>
+      <ul class="points">
+        <li><strong>Clips by Tag</strong> finds every kickflip you’ve kept, across every session.</li>
+        <li><strong>Search</strong> sessions by name or date, and tags by name.</li>
+        <li><strong>Tidy tags</strong>: rename them, merge two into one, or put them into groups.</li>
+        <li><strong>Clean up copies</strong> <span class="pro">Pro</span> finds clips saved twice and clears out the extras, keeping their stars and tags.</li>
+      </ul>
+      <Fragment slot="visual">
+        <div class="phone-pair">
+          <Phone src={sessions} alt="The list of sessions, with search, Clips by Tag and Manage Tags" />
+          <Phone src={clipsByTag} alt="Clips by Tag: every tag with how many clips have it" class="back" />
+        </div>
+      </Fragment>
+    </Feature>
+  </div>
+
+  <section class="details">
+    <div class="wrap">
+      <p class="eyebrow">The little things</p>
+      <h2 class="section-title">Made for filming out there.</h2>
+      <div class="detail-grid">
+        {
+          details.map((detail) => (
+            <article class="detail reveal">
+              <h3>{detail.title}</h3>
+              <p>{detail.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="plans" id="pro">
+    <div class="wrap">
+      <p class="eyebrow">Free and Pro</p>
+      <h2 class="section-title">Free to film, save and edit.</h2>
+      <p class="lede wide">Everything you need is free. WatchIt Pro adds the things that save you time.</p>
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"><span class="visually-hidden">Feature</span></th>
+              <th scope="col">Free</th>
+              <th scope="col"><span class="pro">Pro</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              plans.map((plan) => (
+                <tr>
+                  <th scope="row">{plan.feature}</th>
+                  {[plan.free, plan.pro].map((value) => (
+                    <td>
+                      {value === true ? (
+                        <span class="yes" aria-label="Included">✓</span>
+                      ) : value === false ? (
+                        <span class="no" aria-label="Not included">–</span>
+                      ) : (
+                        <span class="note">{value}</span>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap narrow">
+      <p class="eyebrow">Questions</p>
+      <h2 class="section-title">Good to know.</h2>
+      <div class="faq-list">
+        {
+          faqs.map((faq) => (
+            <details>
+              <summary>{faq.q}</summary>
+              <p>{faq.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap closing-inner reveal">
+      <Image src={icon} alt="" width={88} height={88} class="hero-icon" />
+      <h2>Never miss the moment again.</h2>
+      <AppStoreButton />
+      <a class="privacy-link" href={url('privacy/')}>Privacy: WatchIt collects nothing.</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    padding: clamp(56px, 9vw, 112px) 0 clamp(64px, 9vw, 120px);
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .glow {
+    position: absolute;
+    inset: -20% -10% auto;
+    height: 900px;
+    z-index: -1;
+    background:
+      radial-gradient(40% 50% at 50% 30%, rgba(255, 106, 61, 0.28), transparent 70%),
+      radial-gradient(35% 45% at 60% 55%, rgba(224, 25, 63, 0.25), transparent 70%);
+  }
+
+  .hero-copy {
+    display: grid;
+    justify-items: center;
+    gap: 22px;
+  }
+
+  .hero-copy .lede {
+    max-width: 46ch;
+  }
+
+  :global(.hero-icon) {
+    border-radius: 22%;
+    box-shadow: 0 20px 50px -12px rgba(224, 25, 63, 0.6);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .hero-devices {
+    position: relative;
+    margin-top: clamp(48px, 7vw, 80px);
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-phone {
+    width: min(760px, 88%);
+  }
+
+  /* Overlaps the phone's corner without hiding its record button. */
+  .hero-watch {
+    position: absolute;
+    right: max(0px, calc(50% - 590px));
+    bottom: -22%;
+    width: clamp(110px, 18vw, 200px);
+  }
+
+  .wide {
+    max-width: 60ch;
+  }
+
+  .section-title {
+    margin: 14px 0 18px;
+  }
+
+  .how {
+    padding: clamp(72px, 10vw, 120px) 0;
+  }
+
+  .steps {
+    list-style: none;
+    margin: 40px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .step {
+    padding: 28px;
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+
+  .step p {
+    color: var(--muted);
+  }
+
+  .number {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--warm);
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .watch-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 220px));
+    gap: clamp(16px, 4vw, 40px);
+    align-items: center;
+  }
+
+  .watch-pair > :global(:last-child) {
+    translate: 0 14%;
+  }
+
+  .phone-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 290px));
+    gap: clamp(14px, 3vw, 28px);
+    align-items: start;
+  }
+
+  .phone-pair :global(.back) {
+    translate: 0 10%;
+  }
+
+  .stack {
+    width: 100%;
+    max-width: 640px;
+  }
+
+  .details {
+    padding: clamp(72px, 10vw, 130px) 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .detail-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .detail {
+    padding: 26px;
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+
+  .detail h3::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 4px;
+    margin-bottom: 14px;
+    border-radius: 2px;
+    background: var(--warm);
+  }
+
+  .detail p {
+    color: var(--muted);
+    font-size: 0.97rem;
+  }
+
+  .plans {
+    padding: clamp(72px, 10vw, 130px) 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .table-wrap {
+    margin-top: 36px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--bg-raised);
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 520px;
+  }
+
+  th,
+  td {
+    padding: 16px 22px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  thead th {
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  tbody th {
+    font-weight: 500;
+  }
+
+  td {
+    width: 22%;
+    text-align: center;
+  }
+
+  thead th:not(:first-child) {
+    text-align: center;
+  }
+
+  .yes {
+    color: var(--green);
+    font-weight: 800;
+    font-size: 1.1rem;
+  }
+
+  .no {
+    color: var(--faint);
+  }
+
+  .note {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .faq {
+    padding: clamp(72px, 10vw, 130px) 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .narrow {
+    width: min(780px, 100% - 32px);
+  }
+
+  .faq-list {
+    margin-top: 32px;
+    display: grid;
+    gap: 12px;
+  }
+
+  details {
+    border-radius: 18px;
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+  }
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 20px 56px 20px 24px;
+    font-weight: 650;
+    position: relative;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '+';
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    translate: 0 -50%;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--muted);
+    transition: rotate 0.2s ease;
+  }
+
+  details[open] summary::after {
+    rotate: 45deg;
+  }
+
+  details p {
+    padding: 0 24px 22px;
+    color: var(--muted);
+  }
+
+  .closing {
+    padding: clamp(80px, 12vw, 150px) 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    background: radial-gradient(50% 60% at 50% 100%, rgba(224, 25, 63, 0.22), transparent 70%);
+  }
+
+  .closing-inner {
+    display: grid;
+    justify-items: center;
+    gap: 26px;
+    text-align: center;
+  }
+
+  .privacy-link {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 860px) {
+    .steps,
+    .detail-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-devices {
+      justify-content: flex-start;
+    }
+
+    .hero-watch {
+      bottom: -26%;
+      right: 0;
+      width: 27%;
+    }
+  }
+
+  @media (min-width: 861px) and (max-width: 1040px) {
+    .detail-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
