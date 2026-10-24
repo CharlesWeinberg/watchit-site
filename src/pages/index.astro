@@ -84,7 +84,7 @@ const plans = [
   { feature: 'Review clips on your watch: keep, discard, fix the length', free: true, pro: true },
   { feature: 'Stars, tags and tag groups', free: true, pro: true },
   { feature: 'Review in the editor, trim, slow motion, cut out parts', free: true, pro: true },
-  { feature: 'Sessions, search and Clips by Tag', free: true, pro: true },
+  { feature: 'Home: your sessions and search by tag', free: true, pro: true },
   { feature: 'Make and save your own edits', free: 'With a small WatchIt mark', pro: 'No mark' },
   { feature: 'Auto Edit', free: false, pro: true },
   { feature: 'Clean up copies', free: false, pro: true },
@@ -216,7 +216,7 @@ const faqs = [
         <li><strong>Any moment, saved.</strong> The whole session is kept while you film, so nothing is lost before the tap.</li>
         <li><strong>Clips from 5 to 60 seconds</strong>, ending at the tap or a few seconds before it.</li>
         <li><strong>Ultra wide, wide or front camera</strong>, at up to 240 frames a second for slow motion.</li>
-        <li><strong>Sessions.</strong> Start a new one with a name, or carry on yesterday’s.</li>
+        <li><strong>Pick up where you left off.</strong> Within a few hours, one tap resumes the same session. Start a new one whenever you like.</li>
       </ul>
       <Fragment slot="visual">
         <div class="stack">
@@ -274,11 +274,12 @@ const faqs = [
       </Fragment>
     </Feature>
 
-    <Feature eyebrow="Sessions and tags" title="Every clip, easy to find." flip>
-      <p class="lede">Clips are grouped by session and found by tag, however many you keep.</p>
+    <Feature eyebrow="Home" title="Everything in one place." flip>
+      <p class="lede">WatchIt opens on Home: one tap to film, your sessions with a picture of each, and every clip a search away.</p>
       <ul class="points">
-        <li><strong>Clips by Tag</strong> finds every kickflip you’ve kept, across every session.</li>
-        <li><strong>Search</strong> sessions by name or date, and tags by name.</li>
+        <li><strong>One big button</strong> starts a session, or resumes the one you were filming a moment ago.</li>
+        <li><strong>Your sessions</strong>, the latest first, each saying how many clips are still to review.</li>
+        <li><strong>Search by tag</strong> to find every kickflip you’ve kept, across every session, and make an edit of them in one tap.</li>
         <li><strong>Tidy tags</strong>: rename them, merge two into one, or put them into groups.</li>
         <li><strong>Clean up copies</strong> <span class="pro">Pro</span> finds clips saved twice and clears out the extras, keeping their stars and tags.</li>
       </ul>
