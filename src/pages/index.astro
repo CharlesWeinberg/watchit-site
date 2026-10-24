@@ -22,8 +22,8 @@ import home from '../assets/shots/home.jpg';
 import search from '../assets/shots/search.jpg';
 import watchSave from '../assets/shots/watch-save.png';
 import watchSaved from '../assets/shots/watch-saved.png';
-import watchReview from '../assets/shots/watch-review.png';
-import watchLonger from '../assets/shots/watch-longer.png';
+import watchTrim from '../assets/shots/watch-trim.png';
+import watchTrimEnd from '../assets/shots/watch-trim-end.png';
 
 const steps = [
   {
@@ -81,7 +81,7 @@ const details = [
 
 const plans = [
   { feature: 'Rolling recording and saving from your watch', free: true, pro: true },
-  { feature: 'Review clips on your watch: keep, discard, fix the length', free: true, pro: true },
+  { feature: 'Review clips on your watch: keep, discard, trim both ends', free: true, pro: true },
   { feature: 'Stars, tags and tag groups', free: true, pro: true },
   { feature: 'Review in the editor, trim, slow motion, cut out parts', free: true, pro: true },
   { feature: 'Home: your sessions and search by tag', free: true, pro: true },
@@ -182,14 +182,14 @@ const faqs = [
     <Feature eyebrow="Review on the watch" title="Watch it back before you keep it." flip>
       <p class="lede">The clip plays on your wrist a few seconds after you tap. Happy with it? Keep. Not quite? Fix it there and then.</p>
       <ul class="points">
-        <li><strong>Too short? Too long?</strong> Change the length with − and +, as far back as your iPhone filmed.</li>
-        <li><strong>Ends a beat early?</strong> One tap puts the last few seconds back on.</li>
+        <li><strong>Trim both ends with the Digital Crown.</strong> Tap Start or End and turn: half a second a click, with the clip playing right at that end.</li>
+        <li><strong>Too short?</strong> Reach back as far as your iPhone filmed, or move the end past the tap to put the last few seconds back on.</li>
         <li><strong>Keep or Discard.</strong> Your iPhone holds the clip until you decide, so only the good ones reach Photos.</li>
       </ul>
       <Fragment slot="visual">
         <div class="watch-pair">
-          <Watch src={watchReview} alt="A clip playing on the watch with Discard, +4s and Keep" />
-          <Watch src={watchLonger} alt="Making the clip longer on the watch" />
+          <Watch src={watchTrim} alt="A kickflip on the watch, its start moved with the crown: 9 s kept, with Discard and Keep" />
+          <Watch src={watchTrimEnd} alt="The clip's end moved past where it ended, putting seconds back: 12 s kept" />
         </div>
       </Fragment>
     </Feature>
