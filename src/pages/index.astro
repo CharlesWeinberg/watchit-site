@@ -245,13 +245,13 @@ const faqs = [
       <p class="lede">A simple editor that does what you need and nothing you don’t.</p>
       <ul class="points">
         <li><strong>Pick, order, preview.</strong> Tick clips in or out, drag them into order, and watch the whole edit.</li>
-        <li><strong>Trim, slow down, or cut out the best part</strong> as a clip of its own.</li>
+        <li><strong>Trim, slow down, or cut out the best part</strong> as a clip of its own. A yellow line on each clip's picture shows how much of it is used.</li>
         <li><strong>Bring in more:</strong> videos from Photos, or the best clips from other sessions.</li>
         <li><strong>Save to Photos and share</strong> wherever you post.</li>
       </ul>
       <Fragment slot="visual">
         <div class="phone-pair">
-          <Phone src={edit} alt="The edit: a preview with the list of clips under it" />
+          <Phone src={edit} alt="The edit: a preview with the list of clips under it, a trimmed clip's part marked in yellow on its picture" />
           <Phone src={clip} alt="One clip: trim handles, its moments, speed and Add part as new clip" class="back" />
         </div>
       </Fragment>
