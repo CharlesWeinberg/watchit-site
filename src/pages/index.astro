@@ -18,8 +18,8 @@ import edit from '../assets/shots/edit.jpg';
 import clip from '../assets/shots/clip.jpg';
 import autoEdit from '../assets/shots/auto-edit.jpg';
 import autoEditMade from '../assets/shots/auto-edit-made.jpg';
-import sessions from '../assets/shots/sessions.jpg';
-import clipsByTag from '../assets/shots/clips-by-tag.jpg';
+import home from '../assets/shots/home.jpg';
+import search from '../assets/shots/search.jpg';
 import watchSave from '../assets/shots/watch-save.png';
 import watchSaved from '../assets/shots/watch-saved.png';
 import watchReview from '../assets/shots/watch-review.png';
@@ -220,7 +220,7 @@ const faqs = [
       </ul>
       <Fragment slot="visual">
         <div class="stack">
-          <Phone landscape src={cameraReady} alt="The camera ready to record, with the 1x and 0.5x lenses, the session and the Editor" />
+          <Phone landscape src={cameraReady} alt="The camera ready to record, with the 1x and 0.5x lenses, Home and the session it’s filming into" />
         </div>
       </Fragment>
     </Feature>
@@ -285,8 +285,8 @@ const faqs = [
       </ul>
       <Fragment slot="visual">
         <div class="phone-pair">
-          <Phone src={sessions} alt="The list of sessions, with search, Clips by Tag and Manage Tags" />
-          <Phone src={clipsByTag} alt="Clips by Tag: every tag with how many clips have it" class="back" />
+          <Phone src={home} alt="Home: search by tag, the latest session large with the others under it, and Resume session" />
+          <Phone src={search} alt="Three clips tagged flip trick from the search, with Edit these 3 clips" class="back" />
         </div>
       </Fragment>
     </Feature>
