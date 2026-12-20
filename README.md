@@ -2,7 +2,7 @@
 
 The promo site for WatchIt. It's built with [Astro](https://astro.build) and published to GitHub Pages.
 
-Once it's live, the address is **https://charlesweinberg.github.io/watchit-site/**
+It's at **https://getwatchit.app**, from the public repository `CharlesWeinberg/watchit-site`.
 
 ## Putting it online (once)
 
@@ -36,32 +36,39 @@ Claude Code; the `!` runs each one in your terminal:
    The upload in step 1 starts a publish too, but that one fails because Pages wasn't on yet. This run is the one that
    counts. It takes a minute or two. Progress shows in the repository's **Actions** tab.
 
-4. **Open https://charlesweinberg.github.io/watchit-site/**
+4. **Open https://getwatchit.app**
 
 After that, every change pushed to `main` is published by itself.
 
 ## Before launch
 
-- [ ] **Contact email:** set `contactEmail` in `src/site.ts`. The footer and the privacy page use it.
-- [ ] **Privacy date:** set `updated` at the top of `src/pages/privacy.astro`.
+- [x] **Contact email:** `contactEmail` in `src/site.ts`, support@getwatchit.app. The footer and the privacy page use it.
+- [x] **Privacy date:** `updated` at the top of `src/pages/privacy.astro`.
 - [ ] **App Store link:** once WatchIt is live, put its App Store address in `appStoreUrl` in `src/site.ts`. "Coming
       soon" then becomes a link. Apple asks that its official "Download on the App Store" badge be used for it:
       https://developer.apple.com/app-store/marketing/guidelines/
 - [ ] **Check the features:** the site shows everything built so far, including some not yet tried on a real phone
       (see `TODO.md` in the app). Take out anything that won't be in the first release.
-- [ ] **Your own domain (optional):** buy one, then follow "Change your GitHub URL to a custom domain" in
-      https://docs.astro.build/en/guides/deploy/github/ and change `site` and `base` in `astro.config.mjs`.
+- [x] **Your own domain:** getwatchit.app, named in `public/CNAME` and as `site` in `astro.config.mjs`.
 
 ## Changing the site
 
 | What | Where |
 | --- | --- |
-| Words on the main page | `src/pages/index.astro` |
+| Front page | `src/pages/index.astro` |
+| Features page: every feature, Free and Pro, questions | `src/pages/features.astro` |
 | Privacy page | `src/pages/privacy.astro` |
+| Support page (App Store Connect's support URL) | `src/pages/support.astro` |
 | Name, tagline, App Store link, contact email | `src/site.ts` |
-| Colours and fonts | `src/styles/global.css` |
-| Screenshots | `src/assets/shots/` (replace a file with one of the same name) |
-| Picture shown when the link is shared | `public/og.png` (1200 × 630) |
+| Colours, type and spacing | `src/styles/site.css` |
+| The rolling recording and live watch on the front page | `src/components/Tape.astro` |
+| The drawn watch screens (Save, review, trim) | `src/components/WatchScreen.astro`, inside `Watch.astro` |
+| Header, footer and "Get WatchIt" | `src/components/Header.astro`, `Footer.astro`, `GetWatchIt.astro` |
+| Phone screenshots on the features page | `src/assets/shots/` (replace a file with one of the same name) |
+| Picture shown when the link is shared | `public/og.png` (1200 × 630), taken from the front page |
+
+Every watch on the site is drawn in code rather than captured, so it always shows the watch app as it is now. When
+the watch app changes, change `WatchScreen.astro`, `WatchTagOffer.astro` and `WatchTagList.astro` to match.
 
 The screenshots come from the app running in the simulator, with the skate footage standing in for the camera. The
 test that took them is kept in the app's repository at `Design/StoreCapture/WebsiteCaptureTests.swift.txt`.
@@ -73,6 +80,6 @@ https://nodejs.org, then:
 
 ```
 npm install      # once
-npm run dev      # then open http://localhost:4321/watchit-site/
+npm run dev      # then open http://localhost:4321/
 npm run build    # checks the whole site builds, into dist/
 ```

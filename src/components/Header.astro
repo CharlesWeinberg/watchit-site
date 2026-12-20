@@ -2,80 +2,71 @@
 import { Image } from 'astro:assets';
 import icon from '../assets/icon.png';
 import { site, url } from '../site';
-import AppStoreButton from './AppStoreButton.astro';
+import StoreLink from './StoreLink.astro';
+
+interface Props {
+  page: 'home' | 'features' | 'privacy' | 'other';
+}
+
+const { page } = Astro.props;
 ---
 
-<header class="header">
-  <div class="wrap bar">
-    <a class="brand" href={url()}>
-      <Image src={icon} alt="" width={36} height={36} class="logo" loading="eager" />
-      <span>{site.name}</span>
-    </a>
-    <nav aria-label="Main">
-      <a href={url('#how')}>How it works</a>
-      <a href={url('#features')}>Features</a>
-      <a href={url('#pro')}>Pro</a>
-      <a href={url('#faq')}>FAQ</a>
-    </nav>
-    <AppStoreButton compact />
-  </div>
+<header class="wrap header">
+  <a class="brand" href={url()} aria-current={page === 'home' ? 'page' : undefined}>
+    <Image src={icon} alt="" width={32} height={32} class="logo" loading="eager" />
+    {site.name}
+  </a>
+  <nav aria-label="Main">
+    <a href={url('features/')} aria-current={page === 'features' ? 'page' : undefined}>Features</a>
+    <StoreLink small />
+  </nav>
 </header>
 
 <style>
   .header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: rgba(10, 10, 11, 0.72);
-    backdrop-filter: saturate(180%) blur(18px);
-    -webkit-backdrop-filter: saturate(180%) blur(18px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  }
-
-  .bar {
     display: flex;
     align-items: center;
-    gap: 24px;
-    min-height: 64px;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 80px;
+    view-transition-name: header;
   }
 
   .brand {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-weight: 800;
-    font-size: 1.15rem;
-    letter-spacing: -0.02em;
+    font-size: 1.125rem;
+    font-stretch: 112%;
+    font-weight: 750;
     text-decoration: none;
   }
 
   .brand :global(.logo) {
-    border-radius: 9px;
+    border-radius: 8px;
   }
 
   nav {
     display: flex;
-    gap: 22px;
-    margin-left: auto;
-    font-size: 0.95rem;
+    align-items: center;
+    gap: 24px;
+    font-size: 0.9375rem;
   }
 
   nav a {
-    color: var(--muted);
+    color: var(--mist);
     text-decoration: none;
   }
 
-  nav a:hover {
-    color: var(--text);
+  nav a:hover,
+  nav a[aria-current='page'] {
+    color: var(--chalk);
   }
 
-  @media (max-width: 760px) {
-    nav {
-      display: none;
-    }
-
-    .bar > :global(:last-child) {
-      margin-left: auto;
-    }
+  nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-color: var(--tape);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
   }
 </style>

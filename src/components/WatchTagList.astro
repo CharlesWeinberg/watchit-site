@@ -1,25 +1,31 @@
 ---
-// The watch's list of tags after Yes, drawn rather than captured. A group opens to its own tags.
+// The watch's list of tags after Yes, drawn rather than captured (ClipperWatch/ContentView.swift): one ticked, so the
+// title counts it and Tag has turned green; a › marks a group, which opens to its own tags. Goes inside a Watch, which
+// says what it shows.
 const rows = [
-  { tag: 'flip trick', group: true },
-  { tag: 'ollie' },
-  { tag: 'grind', group: true },
-  { tag: 'bail' },
-  { tag: 'ramp' },
+  { tag: 'landed', ticked: true },
+  { tag: 'tricks', group: true },
+  { tag: 'drills', group: true },
+  { tag: 'fall' },
 ];
 ---
 
-<div class="mock" role="img" aria-label="The watch's list of tags: flip trick and grind open to more tags, then ollie, bail and ramp">
-  <div class="top" aria-hidden="true">
-    <span class="title">Tag clip</span>
-    <span class="plus">+</span>
+<div class="mock">
+  <div class="top">
+    <span class="title">1 tag</span>
+    <span class="tag">Tag</span>
   </div>
-  <ul aria-hidden="true">
+  <ul>
     {
       rows.map((row) => (
         <li>
           <span>{row.tag}</span>
           {row.group && <span class="chevron">›</span>}
+          {row.ticked && (
+            <svg viewBox="0 0 24 24">
+              <path d="M5 12.5l4.5 4.5L19 7.5" />
+            </svg>
+          )}
         </li>
       ))
     }
@@ -28,11 +34,8 @@ const rows = [
 
 <style>
   .mock {
-    container-type: inline-size;
     height: 100%;
-    padding: 7cqw 5cqw 0;
-    font-family: var(--font);
-    color: #fff;
+    padding: 6cqh 5cqw 0;
     overflow: hidden;
   }
 
@@ -40,39 +43,36 @@ const rows = [
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 4cqw;
+    margin: 0 2cqw 3cqh 4cqw;
   }
 
   .title {
     font-size: 9cqw;
-    font-weight: 700;
-    color: #fff;
+    font-weight: 600;
   }
 
-  .plus {
-    display: grid;
-    place-items: center;
-    width: 14cqw;
-    height: 14cqw;
-    border-radius: 50%;
-    background: #2c2c2e;
-    font-size: 9cqw;
-    line-height: 1;
+  .tag {
+    padding: 1.5cqh 5cqw;
+    border-radius: 999px;
+    background: rgba(50, 215, 75, 0.24);
+    color: var(--green);
+    font-size: 7.6cqw;
+    font-weight: 600;
   }
 
   ul {
-    list-style: none;
+    display: grid;
+    gap: 2.4cqh;
     margin: 0;
     padding: 0;
-    display: grid;
-    gap: 3cqw;
+    list-style: none;
   }
 
   li {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 17cqw;
+    height: 15cqh;
     padding: 0 6cqw;
     border-radius: 6cqw;
     background: #222224;
@@ -82,5 +82,15 @@ const rows = [
   .chevron {
     color: #8e8e93;
     font-size: 10cqw;
+  }
+
+  svg {
+    width: 8cqw;
+    height: 8cqw;
+    fill: none;
+    stroke: var(--green);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 </style>

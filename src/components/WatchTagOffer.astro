@@ -1,46 +1,50 @@
 ---
-// The watch's question after Keep, drawn rather than captured: three stars, "Add tag?", No and Yes.
+// The watch's question after Keep, drawn rather than captured (ClipperWatch/ContentView.swift): the star,
+// "Add tag?", No, Yes and the yellow mic that listens for the tag. Goes inside a Watch, which says what it shows.
 ---
 
-<div class="mock" role="img" aria-label="The watch after Keep: three stars, two of them filled, and Add tag? with No and Yes">
-  <span class="time">9:41</span>
-  <div class="stars" aria-hidden="true">
+<div class="mock">
+  <span class="time" data-clock>9:41</span>
+  <div class="stars">
     <svg viewBox="0 0 24 24"><path class="filled" d="M12 2.6l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5L2.5 9.4l6.6-.8z"></path></svg>
-    <svg viewBox="0 0 24 24"><path class="filled" d="M12 2.6l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5L2.5 9.4l6.6-.8z"></path></svg>
-    <svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5L2.5 9.4l6.6-.8z"></path></svg>
   </div>
   <p class="question">Add tag?</p>
-  <div class="answers" aria-hidden="true">
+  <div class="answers">
     <span>No</span>
     <span class="yes">Yes</span>
+    <span class="mic">
+      <svg viewBox="0 0 24 24">
+        <rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"></rect>
+        <path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+      </svg>
+    </span>
   </div>
 </div>
 
 <style>
   .mock {
-    container-type: inline-size;
     position: relative;
-    height: 100%;
     display: grid;
     align-content: center;
     justify-items: center;
-    gap: 6cqw;
-    padding: 0 6cqw;
-    font-family: var(--font);
-    color: #fff;
+    gap: 5cqh;
+    height: 100%;
+    padding: 0 5cqw;
   }
 
   .time {
     position: absolute;
-    top: 6cqw;
-    right: 10cqw;
-    font-size: 7.5cqw;
+    top: 4cqh;
+    right: 11cqw;
+    font-size: 8.4cqw;
     font-weight: 600;
+    font-variant-numeric: tabular-nums;
   }
 
   .stars {
     display: flex;
     gap: 3cqw;
+    margin-top: 6cqh;
   }
 
   .stars svg {
@@ -50,24 +54,24 @@
 
   .stars path {
     fill: none;
-    stroke: var(--yellow);
+    stroke: var(--keep);
     stroke-width: 1.6;
     stroke-linejoin: round;
   }
 
   .stars path.filled {
-    fill: var(--yellow);
+    fill: var(--keep);
   }
 
   .question {
     font-size: 9cqw;
-    font-weight: 700;
+    font-weight: 600;
   }
 
   .answers {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4cqw;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 3cqw;
     width: 100%;
   }
 
@@ -78,10 +82,21 @@
     border-radius: 999px;
     background: #2c2c2e;
     font-size: 8cqw;
-    font-weight: 600;
+    font-weight: 500;
   }
 
   .answers .yes {
-    background: var(--blue);
+    background: var(--save);
+  }
+
+  .answers .mic {
+    width: 18cqw;
+    background: var(--keep);
+    color: #000;
+  }
+
+  .mic svg {
+    width: 9cqw;
+    height: 9cqw;
   }
 </style>

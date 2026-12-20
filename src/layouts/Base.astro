@@ -1,5 +1,7 @@
 ---
-import '../styles/global.css';
+// Every page's frame: the head, the header and the footer.
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/site.css';
 import { site, url } from '../site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -7,9 +9,11 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title?: string;
   description?: string;
+  /** Which page this is, so the header can say so. */
+  page?: 'home' | 'features' | 'privacy' | 'other';
 }
 
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, page = 'other' } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name}: ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const shareImage = new URL(url('og.png'), Astro.site);
@@ -23,7 +27,7 @@ const shareImage = new URL(url('og.png'), Astro.site);
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#0a0a0b" />
+    <meta name="theme-color" content="#000000" />
     <link rel="icon" type="image/png" sizes="32x32" href={url('favicon-32.png')} />
     <link rel="icon" type="image/png" sizes="192x192" href={url('icon-192.png')} />
     <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
@@ -40,27 +44,11 @@ const shareImage = new URL(url('og.png'), Astro.site);
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>
-    <a class="skip visually-hidden" href="#main">Skip to content</a>
-    <Header />
+    <a class="skip" href="#main">Skip to content</a>
+    <Header page={page} />
     <main id="main">
       <slot />
     </main>
     <Footer />
   </body>
 </html>
-
-<style>
-  .skip:focus {
-    position: fixed;
-    z-index: 100;
-    left: 16px;
-    top: 16px;
-    width: auto;
-    height: auto;
-    clip: auto;
-    padding: 10px 16px;
-    background: var(--text);
-    color: #000;
-    border-radius: 10px;
-  }
-</style>

@@ -1,0 +1,1109 @@
+---
+// The page's one show-piece: an iPhone on its side, filming, with the recording running out of it as a filmstrip, and
+// a watch to save from it. Tap Save and the last few seconds are bracketed in the editor's yellow and drop into the row
+// below, as WatchIt keeps them; review the clip on the watch, where it plays, to keep or discard it. The live picture,
+// the filmstrip, the saved clips and the watch all show the same footage: public/demo/session.mp4, with a frame every
+// half second in frames.jpg for the filmstrip, and still.jpg for when nothing moves. tools/demo/README.md says how
+// they're made from the original clips.
+import WatchScreen from './WatchScreen.astro';
+import { site, url } from '../site';
+
+// frames.jpg: one row of 256 x 144 frames, half a second apart, from the start of session.mp4.
+const frames = { src: url('demo/frames.jpg'), count: 19, step: 0.5 };
+// The length the demo saves to start with: short, so a save is about one trick, swing or shot.
+const startSeconds = site.demoSeconds;
+---
+
+<div class="demo" data-tape data-seconds-start={startSeconds} data-frames={frames.src} data-frame-count={frames.count} data-frame-step={frames.step}>
+  <div class="track">
+    <canvas aria-hidden="true"></canvas>
+    <div class="wrap holder">
+      <figure class="camera" data-camera>
+        <div class="body">
+          <div class="screen">
+            <video
+              class="live"
+              data-live
+              src={url('demo/session.mp4')}
+              poster={url('demo/still.jpg')}
+              muted
+              loop
+              playsinline
+              preload="auto"
+              aria-label="The iPhone filming: a golf swing, then a skateboard trick"></video>
+            <span class="timer" data-counter>21:14</span>
+            <span class="controls" aria-hidden="true"><span class="stop"></span></span>
+          </div>
+          <span class="island" aria-hidden="true"></span>
+        </div>
+      </figure>
+      <WatchScreen state="save" interactive seconds={startSeconds} width="var(--watch)" />
+    </div>
+  </div>
+  <div class="wrap below">
+    <div class="clips">
+      <p class="hint guide-words" data-hint>
+        <strong class="try" data-guide-title>Try it</strong>
+        <span data-guide-text>Tap Save on the watch to keep what just happened.</span>
+      </p>
+      <p class="hint" data-crown-hint hidden></p>
+      <ol class="kept" data-kept aria-label="Clips saved"></ol>
+    </div>
+  </div>
+  <svg class="guide" aria-hidden="true" data-guide-arrow>
+    <path pathLength="1"></path>
+    <path pathLength="1"></path>
+  </svg>
+  <p class="visually-hidden" aria-live="polite" data-said></p>
+</div>
+
+<style>
+  .demo {
+    --watch: 212px;
+    --phone: clamp(300px, 32vw, 460px);
+  }
+
+  .track {
+    position: relative;
+    height: calc(var(--watch) * 1.25 + 40px);
+  }
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .holder {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(28px, 3.4vw, 52px);
+    height: 100%;
+    padding-right: 4px;
+  }
+
+  /* The iPhone, on its side with its top to the left, as it's propped up to film: the same phone as on /features. */
+  .camera {
+    flex: none;
+    width: var(--phone);
+    margin: 0;
+    container-type: inline-size;
+  }
+
+  .body {
+    position: relative;
+    padding: 1.7cqw;
+    border-radius: 8cqw;
+    background: #050506;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+      0 0 0 2.5px #3a3a3e,
+      0 0 0 3.5px #1a1a1c,
+      0 40px 80px -20px rgba(0, 0, 0, 0.8);
+  }
+
+  /* The camera's screen: the picture, 16:9, and beside it the shutter, as the Camera app has them in video. */
+  .screen {
+    position: relative;
+    display: flex;
+    aspect-ratio: 19.5 / 9;
+    overflow: hidden;
+    border-radius: 6.4cqw;
+    background: #000;
+  }
+
+  .live {
+    display: block;
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    margin-left: 4.5cqw;
+    object-fit: cover;
+    background: #111;
+  }
+
+  .timer {
+    position: absolute;
+    top: 2.2cqw;
+    left: calc(4.5cqw + 41cqw);
+    translate: -50% 0;
+    padding: 0.3cqw 1.6cqw;
+    border-radius: 1cqw;
+    background: var(--tape);
+    color: #fff;
+    font-size: max(11px, 3.2cqw);
+    font-stretch: 75%;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+  }
+
+  .controls {
+    display: grid;
+    flex: 1;
+    place-items: center;
+  }
+
+  /* Stop, while it records: a red square in a white ring. */
+  .stop {
+    display: grid;
+    place-items: center;
+    width: 10cqw;
+    height: 10cqw;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 0.8cqw #fff;
+  }
+
+  .stop::after {
+    content: '';
+    width: 3.8cqw;
+    height: 3.8cqw;
+    border-radius: 0.8cqw;
+    background: var(--tape);
+  }
+
+  .island {
+    position: absolute;
+    left: 3cqw;
+    top: 50%;
+    width: 4cqw;
+    height: 14cqw;
+    translate: 0 -50%;
+    border-radius: 999px;
+    background: #000;
+  }
+
+  .below {
+    display: flex;
+    justify-content: flex-end;
+    min-height: 92px;
+  }
+
+  .clips {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
+  }
+
+  /* The drawn watch's Digital Crown, which turns while a clip is trimmed: scrolled over, dragged, or with the arrow
+     keys. A bigger target than it looks, for a finger. */
+  .demo :global([data-crown]) {
+    transition: box-shadow 0.2s ease;
+  }
+
+  .demo :global([data-crown])::after {
+    content: '';
+    position: absolute;
+    inset: -30% -160% -30% -60%;
+  }
+
+  .demo[data-turning] :global([data-crown]) {
+    box-shadow: 0 0 0 2px var(--keep);
+    cursor: ns-resize;
+    touch-action: none;
+  }
+
+  .demo[data-turning] :global(.preview) {
+    cursor: ew-resize;
+    touch-action: none;
+  }
+
+  /* What to do, under the watch it's about. */
+  .hint {
+    width: calc(var(--watch) + 40px);
+    margin: 0 -16px 0 0;
+    color: var(--soft);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .hint[hidden] {
+    display: none;
+  }
+
+  /* Before the first clip is kept: what to tap next, the title in Save's blue, with an arrow drawn from it to the
+     button on the watch. It walks through Save, Review clip and Keep, drawing itself again at each. */
+  .demo {
+    position: relative;
+  }
+
+  .guide-words {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    margin-top: 26px;
+  }
+
+  .try {
+    width: fit-content;
+    color: var(--save);
+    font-size: var(--size-1);
+    font-stretch: 125%;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .guide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    fill: none;
+    stroke: var(--save);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .guide path {
+    stroke-dasharray: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .guide.drawing path {
+      animation: draw 0.8s cubic-bezier(0.3, 0.7, 0.3, 1) 0.2s backwards;
+    }
+
+    .guide.drawing path + path {
+      animation-delay: 0.95s;
+      animation-duration: 0.25s;
+    }
+  }
+
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+
+  /* The clips saved, under the watch they were saved on, like the hint. */
+  .kept {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 14px 22px;
+    width: calc(var(--watch) + 40px);
+    margin: 0 -16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kept :global(.clip) {
+    display: grid;
+    gap: 8px;
+    animation: drop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+
+  .kept :global(.clip.going) {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  @keyframes drop {
+    from {
+      opacity: 0;
+      transform: translateY(-28px) scaleX(1.06);
+    }
+  }
+
+  /* A saved clip: a frame from its moment, between the editor's yellow trim handles. */
+  .kept :global(.piece) {
+    width: 96px;
+    aspect-ratio: 16 / 9;
+    border-radius: 2px;
+    background-image: var(--frames);
+    background-size: calc(var(--count) * 100%) 100%;
+    background-position-x: calc(var(--frame) / (var(--count) - 1) * 100%);
+    box-shadow:
+      -4px 0 0 var(--keep),
+      4px 0 0 var(--keep),
+      0 -2px 0 var(--keep),
+      0 2px 0 var(--keep);
+  }
+
+  .kept :global(.what) {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 0.875rem;
+    line-height: 1.2;
+  }
+
+  .kept :global(.len) {
+    font-stretch: 75%;
+    font-weight: 650;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kept :global(.status) {
+    color: var(--mist);
+  }
+
+  .kept :global([data-state='kept'] .status) {
+    color: var(--green);
+  }
+
+  /* On a phone: the iPhone at the right of the filmstrip, the watch under it. */
+  @media (max-width: 720px) {
+    .demo {
+      --watch: 156px;
+      --phone: 62vw;
+    }
+
+    .track {
+      height: auto;
+    }
+
+    .holder {
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 22px;
+      padding-block: 18px 6px;
+    }
+
+    /* The hint and the clips saved go in the room beside the watch, without covering its buttons. */
+    .below {
+      align-items: center;
+      min-height: calc(var(--watch) * 1.25);
+      margin-top: calc(var(--watch) * -1.25 - 6px);
+      padding-right: calc(var(--watch) + 18px);
+      pointer-events: none;
+    }
+
+    .clips {
+      align-items: flex-start;
+    }
+
+    .kept {
+      justify-content: flex-start;
+      width: auto;
+      margin: 0;
+    }
+
+    /* Beside the watch there's room for two; the newest show. */
+    .kept :global(.clip:nth-last-child(n + 3)) {
+      display: none;
+    }
+
+    .hint {
+      width: auto;
+      margin: 0;
+      text-align: left;
+    }
+
+    .guide-words {
+      justify-items: start;
+      margin-top: 0;
+    }
+  }
+</style>
+
+<script>
+  // How − and + change a clip's length, as on the watch (Shared/ClipMessage.swift, ClipLength): a tap moves it 2 s;
+  // held, it carries on, then jumps through round numbers; always 5 s to a minute.
+  const shortest = 5;
+  const longest = 60;
+  function step(seconds: number, direction: number, count: number) {
+    let next: number;
+    if (count < 4) next = seconds + direction * 2;
+    else if (direction > 0) next = (Math.floor(seconds / 5) + 1) * 5;
+    else next = (Math.floor((seconds + 4) / 5) - 1) * 5;
+    return Math.min(Math.max(next, shortest), longest);
+  }
+
+  function timecode(total: number) {
+    const s = Math.max(0, Math.floor(total));
+    const hours = Math.floor(s / 3600);
+    const minutes = Math.floor((s % 3600) / 60);
+    const seconds = String(s % 60).padStart(2, '0');
+    return hours ? `${hours}:${String(minutes).padStart(2, '0')}:${seconds}` : `${minutes}:${seconds}`;
+  }
+
+  // Every watch on the page shows the time as a watch would: 9:41, no AM or PM.
+  function setClocks() {
+    const time = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).replace(/\s?[AP]M$/i, '');
+    document.querySelectorAll('[data-clock]').forEach((clock) => (clock.textContent = time));
+  }
+  setClocks();
+  setInterval(setClocks, 15_000);
+
+  type Clip = {
+    start: number;
+    end: number;
+    seconds: number;
+    savedAt: number;
+    state: 'sending' | 'waiting' | 'kept';
+    item: HTMLLIElement;
+    /** What's kept of it, in seconds from its start, once it's been trimmed on the watch. */
+    trimStart?: number;
+    trimEnd?: number;
+  };
+
+  const root = document.querySelector<HTMLElement>('[data-tape]');
+  if (root) run(root);
+
+  function run(root: HTMLElement) {
+    const find = <T extends Element = HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
+    const canvas = find<HTMLCanvasElement>('canvas');
+    const context = canvas.getContext('2d')!;
+    const camera = find('[data-camera]');
+    const live = find<HTMLVideoElement>('[data-live]');
+    const save = find('[data-save]');
+    const saveTitle = find('[data-save-title]');
+    const lengthText = find('[data-seconds]');
+    const foot = find('[data-foot]');
+    const open = find('[data-open]');
+    const openTitle = find('[data-open-title]');
+    const main = find('[data-main]');
+    const review = find('[data-review]');
+    const reviewVideo = find<HTMLVideoElement>('[data-review-video]');
+    const reviewLength = find('[data-review-seconds]');
+    const counter = find('[data-counter]');
+    const hint = find('[data-hint]');
+    const list = find('[data-kept]');
+    // Where the page goes once the first clip is kept: what's done with it next, further down.
+    const after = document.querySelector<HTMLElement>('[data-after-save]');
+    let movedOn = false;
+    const said = find('[data-said]');
+    const style = getComputedStyle(document.documentElement);
+    const colour = (name: string) => style.getPropertyValue(name).trim();
+    const tape = colour('--tape');
+    const ember = colour('--ember');
+    const keep = colour('--keep');
+
+    // The filmstrip's frames: one row, a frame every `frameStep` seconds of the footage.
+    const frameCount = Number(root.dataset.frameCount);
+    const frameStep = Number(root.dataset.frameStep);
+    const frames = new Image();
+    frames.src = root.dataset.frames!;
+    root.style.setProperty('--frames', `url("${root.dataset.frames}")`);
+    root.style.setProperty('--count', String(frameCount));
+
+    // The session has been rolling a while before anyone arrives, so there's always something to save.
+    const rolledBefore = 21 * 60 + 14;
+    const began = performance.now();
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const now = () => rolledBefore + (still.matches ? 0 : (performance.now() - began) / 1000);
+
+    // The footage loops for as long as the session runs: a moment of the session is this far into it.
+    let footage = frameCount * frameStep;
+    const into = (t: number) => ((t % footage) + footage) % footage;
+    const frameAt = (t: number) => Math.round(into(t) / frameStep) % frameCount;
+
+    let seconds = Number(root.dataset.secondsStart);
+    let shown = seconds;
+    let saving = false;
+    let reviewing: Clip | null = null;
+    const clips: Clip[] = [];
+    const marks: { start: number; end: number; at: number }[] = [];
+
+    function say(words: string) {
+      said.textContent = words;
+    }
+
+    function latest() {
+      return clips[clips.length - 1];
+    }
+
+    // The live picture keeps to the session's clock, so the filmstrip coming out of the phone is what it showed.
+    function follow() {
+      if (still.matches || live.readyState < 1) return;
+      const target = into(now());
+      let off = live.currentTime - target;
+      if (off > footage / 2) off -= footage;
+      if (off < -footage / 2) off += footage;
+      if (Math.abs(off) > 0.35) live.currentTime = target;
+    }
+
+    live.addEventListener('loadedmetadata', () => {
+      if (Number.isFinite(live.duration) && live.duration > 0) footage = live.duration;
+      if (still.matches) return;
+      live.currentTime = into(now());
+      live.play().catch(() => {});
+    });
+
+    // The row under the watch's buttons: what's become of the last save.
+    function showFoot() {
+      const clip = latest();
+      if (!clip) foot.dataset.foot = 'none';
+      else if (clip.state === 'sending') foot.dataset.foot = 'sending';
+      else {
+        foot.dataset.foot = clip.state === 'waiting' ? 'review' : 'last';
+        openTitle.textContent = clip.state === 'waiting' ? 'Review clip' : 'Last clip';
+      }
+    }
+
+    function showStatus(clip: Clip) {
+      clip.item.dataset.state = clip.state;
+      clip.item.querySelector('.status')!.textContent =
+        clip.state === 'sending' ? 'Sending' : clip.state === 'waiting' ? 'On your wrist' : 'Kept';
+    }
+
+    function setLength(next: number) {
+      if (next === seconds) return;
+      seconds = next;
+      lengthText.textContent = `${seconds} s`;
+      // Wherever else the page says how long a save is, it says what the watch is set to.
+      document.querySelectorAll('[data-watch-seconds]').forEach((said) => (said.textContent = String(seconds)));
+      if (!saving) saveTitle.textContent = `Save ${seconds} s`;
+    }
+
+    save.addEventListener('click', () => {
+      delete save.dataset.invite;
+      if (saving) return;
+      const end = now();
+      const clip: Clip = {
+        start: end - seconds,
+        end,
+        seconds,
+        savedAt: performance.now(),
+        state: 'sending',
+        item: document.createElement('li'),
+      };
+      clip.item.className = 'clip';
+      // What the phone showed at the tap.
+      clip.item.innerHTML = `<span class="piece" style="--frame: ${frameAt(end - 0.5)}"></span><span class="what"><span class="len">${seconds} s</span><span class="status"></span></span>`;
+      showStatus(clip);
+      list.append(clip.item);
+      clips.push(clip);
+      // A handful is enough to make the point; the oldest go.
+      while (clips.length > 4) clips.shift()!.item.remove();
+      marks.push({ start: clip.start, end: clip.end, at: clip.savedAt });
+      if (step === 'save') setStep('wait');
+      showFoot();
+      say(`Saved the last ${seconds} seconds.`);
+
+      saving = true;
+      save.setAttribute('aria-disabled', 'true');
+      saveTitle.textContent = 'Saving…';
+      setTimeout(() => {
+        saving = false;
+        save.removeAttribute('aria-disabled');
+        saveTitle.textContent = `Save ${seconds} s`;
+      }, 600);
+      setTimeout(() => {
+        if (clip.state !== 'sending') return;
+        clip.state = 'waiting';
+        showStatus(clip);
+        showFoot();
+        if (step === 'wait' && latest() === clip) setStep('review');
+      }, 2400);
+    });
+
+    // − and +: a click (or a key) is one step; holding a pointer down carries on, as on the watch.
+    root.querySelectorAll<HTMLElement>('[data-step]').forEach((button) => {
+      const direction = Number(button.dataset.step);
+      let timer = 0;
+      let count = 0;
+      let pressed = false;
+      const stop = () => {
+        clearTimeout(timer);
+        timer = 0;
+      };
+      const repeat = () => {
+        count += 1;
+        setLength(step(seconds, direction, count));
+        timer = window.setTimeout(repeat, count < 4 ? 220 : 160);
+      };
+      button.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0) return;
+        pressed = true;
+        count = 0;
+        setLength(step(seconds, direction, 0));
+        timer = window.setTimeout(repeat, 450);
+      });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach((name) => button.addEventListener(name, stop));
+      button.addEventListener('click', () => {
+        if (pressed) {
+          pressed = false;
+          return;
+        }
+        setLength(step(seconds, direction, 0));
+      });
+      button.addEventListener('contextmenu', (event) => event.preventDefault());
+    });
+
+    // Reviewing on the watch: the clip plays as it was saved, or as it's trimmed. Trim moves the start with the crown,
+    // a tap moves to the end, and another is done, as on the watch (ClipperWatch/ContentView.swift, TrimEnd): each
+    // click of the crown moves an end half a second, and while an end moves, what plays is the 2 s from the start or
+    // up to the end. Here, the crown turns by scrolling over the watch, dragging the crown or across the clip, or with
+    // the arrow keys.
+    const crown = find('[data-crown]');
+    const watchFace = find('[data-watch]');
+    const preview = find('.preview');
+    const trimButton = find('[data-trim]');
+    const trimTitle = find('[data-trim-title]');
+    const trimLength = find('[data-trim-length]');
+    const bar = find('.bar > span');
+    const crownHint = find('[data-crown-hint]');
+    const coarse = matchMedia('(pointer: coarse)');
+    const crownStep = 0.5;
+    const edgeSeconds = 2;
+    let kept = { start: 0, end: 0 };
+    let moving: 'start' | 'end' | null = null;
+    let range = { from: 0, to: 0 };
+    let playedFrom = 0;
+    let settle = 0;
+
+    const lengthOf = (seconds: number) => `${Number.isInteger(seconds) ? seconds : seconds.toFixed(1)} s`;
+
+    // From `from` to `to` seconds into the clip, round and round.
+    function play(from: number, to: number) {
+      if (!reviewing) return;
+      range = { from, to };
+      reviewVideo.currentTime = into(reviewing.start + from);
+      playedFrom = performance.now();
+      reviewVideo.play().catch(() => {});
+    }
+
+    function playKept() {
+      if (moving === 'start') play(kept.start, Math.min(kept.start + edgeSeconds, kept.end));
+      else if (moving === 'end') play(Math.max(kept.end - edgeSeconds, kept.start), kept.end);
+      else play(kept.start, kept.end);
+    }
+
+    reviewVideo.addEventListener('timeupdate', () => {
+      if (reviewing && (performance.now() - playedFrom) / 1000 >= range.to - range.from) play(range.from, range.to);
+    });
+    reviewVideo.addEventListener('ended', () => {
+      // The footage is shorter than most clips: it carries on from its start, as the session did.
+      reviewVideo.currentTime = 0;
+      reviewVideo.play().catch(() => {});
+    });
+
+    function showTrim() {
+      if (!reviewing) return;
+      const whole = reviewing.seconds;
+      bar.style.marginLeft = `${(kept.start / whole) * 100}%`;
+      bar.style.marginRight = `${((whole - kept.end) / whole) * 100}%`;
+      if (moving) bar.dataset.moving = moving;
+      else delete bar.dataset.moving;
+      review.classList.toggle('trimming', moving !== null);
+      trimTitle.textContent = moving === 'start' ? 'Start' : moving === 'end' ? 'End' : 'Trim';
+      trimLength.textContent = lengthOf(kept.end - kept.start);
+      trimLength.hidden = moving === null;
+      reviewLength.textContent = lengthOf(kept.end - kept.start);
+      if (moving) root.dataset.turning = '';
+      else delete root.dataset.turning;
+      showGuide();
+      const how = coarse.matches ? 'Drag the watch’s crown, or across the clip,' : 'Scroll over the watch, or drag its crown,';
+      crownHint.textContent =
+        moving === 'start'
+          ? `${how} to move the start. Then tap Start.`
+          : moving === 'end'
+            ? `Now the end. Tap End when it’s right.`
+            : '';
+      crownHint.hidden = moving === null;
+    }
+
+    // A click of the crown: later is less at the start and more at the end. Always a second kept.
+    function turn(clicks: number) {
+      if (!reviewing || !moving || !clicks) return;
+      const before = { ...kept };
+      if (moving === 'start') kept.start = Math.min(Math.max(kept.start + clicks * crownStep, 0), kept.end - 1);
+      else kept.end = Math.max(Math.min(kept.end + clicks * crownStep, reviewing.seconds), kept.start + 1);
+      if (kept.start === before.start && kept.end === before.end) return;
+      crown.style.backgroundPositionY = `${(parseFloat(crown.style.backgroundPositionY) || 0) + clicks * 2}px`;
+      showTrim();
+      // The edge shows while the crown turns, then plays round it once it stops.
+      reviewVideo.pause();
+      reviewVideo.currentTime = into(reviewing.start + (moving === 'start' ? kept.start : kept.end - 0.1));
+      clearTimeout(settle);
+      settle = window.setTimeout(playKept, 350);
+    }
+
+    trimButton.addEventListener('click', () => {
+      if (!reviewing) return;
+      moving = moving === null ? 'start' : moving === 'start' ? 'end' : null;
+      showTrim();
+      playKept();
+      say(moving === 'start' ? 'Moving the start. Arrow keys turn the crown.' : moving === 'end' ? 'Moving the end.' : `Keeps ${lengthOf(kept.end - kept.start)}.`);
+    });
+
+    trimButton.addEventListener('keydown', (event) => {
+      if (!moving) return;
+      const clicks = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+      if (!clicks) return;
+      event.preventDefault();
+      turn(clicks);
+    });
+
+    // Scrolling over the watch turns the crown, a click every so far; the page doesn't scroll while it does.
+    let scrolled = 0;
+    watchFace.addEventListener(
+      'wheel',
+      (event) => {
+        if (!moving) return;
+        event.preventDefault();
+        scrolled += Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+        const clicks = Math.trunc(scrolled / 28);
+        scrolled -= clicks * 28;
+        turn(clicks);
+      },
+      { passive: false },
+    );
+
+    // Dragging the crown up and down, or across the clip, turns it too.
+    function dragTurns(element: HTMLElement, along: 'x' | 'y') {
+      let last = 0;
+      let dragged = 0;
+      element.addEventListener('pointerdown', (event) => {
+        // A button on the clip, like the close button, is still a button.
+        if (!moving || (event.target as Element).closest('button')) return;
+        event.preventDefault();
+        element.setPointerCapture(event.pointerId);
+        last = along === 'x' ? event.clientX : event.clientY;
+        dragged = 0;
+      });
+      element.addEventListener('pointermove', (event) => {
+        if (!moving || !element.hasPointerCapture(event.pointerId)) return;
+        const at = along === 'x' ? event.clientX : event.clientY;
+        dragged += at - last;
+        last = at;
+        const clicks = Math.trunc(dragged / 10);
+        dragged -= clicks * 10;
+        turn(clicks);
+      });
+    }
+    dragTurns(crown, 'y');
+    dragTurns(preview, 'x');
+
+    function closeReview() {
+      const hadFocus = review.contains(document.activeElement);
+      reviewing = null;
+      moving = null;
+      clearTimeout(settle);
+      reviewVideo.pause();
+      delete root.dataset.turning;
+      crownHint.hidden = true;
+      review.classList.remove('trimming');
+      review.hidden = true;
+      main.hidden = false;
+      showFoot();
+      if (hadFocus) (foot.dataset.foot === 'none' ? save : open).focus();
+    }
+
+    open.addEventListener('click', () => {
+      const clip = latest();
+      if (!clip || clip.state === 'sending') return;
+      reviewing = clip;
+      kept = { start: clip.trimStart ?? 0, end: clip.trimEnd ?? clip.seconds };
+      moving = null;
+      showTrim();
+      main.hidden = true;
+      review.hidden = false;
+      if (reviewVideo.readyState >= 1) playKept();
+      else {
+        reviewVideo.preload = 'auto';
+        reviewVideo.addEventListener('loadedmetadata', () => reviewing && playKept(), { once: true });
+        reviewVideo.load();
+      }
+      find('[data-keep]').focus({ preventScroll: true });
+      if (step === 'review') setStep('keep');
+    });
+
+    find('[data-close]').addEventListener('click', () => {
+      closeReview();
+      if (step === 'keep') setStep('review');
+    });
+
+    find('[data-keep]').addEventListener('click', () => {
+      if (!reviewing) return;
+      const clip = reviewing;
+      clip.state = 'kept';
+      clip.trimStart = kept.start;
+      clip.trimEnd = kept.end;
+      const trimmed = kept.end - kept.start < clip.seconds;
+      clip.item.querySelector('.len')!.textContent = trimmed ? `✂︎ ${lengthOf(kept.end - kept.start)}` : lengthOf(clip.seconds);
+      showStatus(clip);
+      say(trimmed ? `Kept, trimmed to ${lengthOf(kept.end - kept.start)}.` : 'Kept.');
+      closeReview();
+      // The first one kept, the guide's done, and the page goes on to the editor, once "Kept" has been seen.
+      if (!movedOn) {
+        movedOn = true;
+        setStep('done');
+        setTimeout(() => {
+          if (after && visible) after.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' });
+        }, 900);
+      }
+    });
+
+    find('[data-discard]').addEventListener('click', () => {
+      if (!reviewing) return;
+      const clip = reviewing;
+      clips.splice(clips.indexOf(clip), 1);
+      clip.item.classList.add('going');
+      setTimeout(() => clip.item.remove(), still.matches ? 0 : 300);
+      say('Discarded.');
+      closeReview();
+      if (step !== 'done') {
+        const last = latest();
+        setStep(!last ? 'save' : last.state === 'waiting' ? 'review' : last.state === 'sending' ? 'wait' : 'done');
+      }
+    });
+
+    // The guide: what to tap next, and an arrow from its words to the button. Save, then Review clip once the clip
+    // is on the watch, then Keep; trimming is left to whoever wants it.
+    type Step = 'save' | 'wait' | 'review' | 'keep' | 'done';
+    const steps: Partial<Record<Step, { title: string; text: string; target: string }>> = {
+      save: { title: 'Try it', text: 'Tap Save on the watch to keep what just happened.', target: '[data-save]' },
+      review: { title: 'Review it', text: 'It’s on your wrist. Tap Review clip to watch it.', target: '[data-open]' },
+      keep: { title: 'Keep it', text: 'Tap Keep to put it in your Photos.', target: '[data-keep]' },
+    };
+    let step: Step = 'save';
+    let seen = false;
+    const guideTitle = find('[data-guide-title]');
+    const guideText = find('[data-guide-text]');
+    const arrow = find<SVGSVGElement>('[data-guide-arrow]');
+    const [line, head] = Array.from(arrow.querySelectorAll('path'));
+    const watchCase = find('.watch');
+
+    function setStep(next: Step) {
+      if (next === step) return;
+      step = next;
+      const words = steps[next];
+      if (words) {
+        guideTitle.textContent = words.title;
+        guideText.textContent = words.text;
+      }
+      showGuide(true);
+    }
+
+    // Shown while there's a next step, and not while the crown's hint is showing how to trim.
+    function showGuide(drawAgain = false) {
+      const showing = Boolean(steps[step]) && root.dataset.turning === undefined;
+      hint.hidden = !showing;
+      arrow.style.display = showing && seen ? '' : 'none';
+      if (showing && seen && drawAgain) {
+        arrow.classList.remove('drawing');
+        void arrow.getBoundingClientRect();
+        arrow.classList.add('drawing');
+      }
+      placeArrow();
+    }
+
+    // From the guide's title round to the button: from the left for Save and Review clip, from below for Keep.
+    function placeArrow() {
+      const words = steps[step];
+      const button = words && root.querySelector<HTMLElement>(words.target);
+      if (!words || !button || arrow.style.display === 'none') return;
+      const box = root.getBoundingClientRect();
+      const at = (rect: DOMRect) => ({
+        left: rect.left - box.left,
+        right: rect.right - box.left,
+        top: rect.top - box.top,
+        bottom: rect.bottom - box.top,
+        x: rect.left + rect.width / 2 - box.left,
+        y: rect.top + rect.height / 2 - box.top,
+      });
+      const title = at(guideTitle.getBoundingClientRect());
+      const target = at(button.getBoundingClientRect());
+      const watch = at(watchCase.getBoundingClientRect());
+      if (target.bottom - target.top < 1) return;
+      const beside = title.right < watch.left;
+      const r = (n: number) => Math.round(n * 10) / 10;
+      let d: string;
+      let end: { x: number; y: number };
+      let towards: { x: number; y: number };
+      if (step === 'keep') {
+        // Keep is at the bottom right of the watch, so the arrow comes up to it from below: under the watch from
+        // beside it, or straight up from under it, clear of Discard and Trim either way.
+        end = { x: target.x, y: target.bottom + 5 };
+        towards = { x: 0, y: -1 };
+        if (beside) {
+          const start = { x: title.right + 10, y: title.y };
+          d = `M${r(start.x)} ${r(start.y)}C${r(start.x)} ${r(watch.bottom + 80)} ${r(end.x)} ${r(watch.bottom + 44)} ${r(end.x)} ${r(end.y)}`;
+        } else {
+          const start = { x: title.right - 12, y: title.top - 6 };
+          d = `M${r(start.x)} ${r(start.y)}C${r(start.x)} ${r(start.y - 40)} ${r(end.x)} ${r(end.y + 40)} ${r(end.x)} ${r(end.y)}`;
+        }
+      } else if (beside) {
+        const start = { x: title.right + 10, y: title.y };
+        end = { x: target.left - 5, y: target.y };
+        towards = { x: 1, y: 0 };
+        const across = (end.x - start.x) / 2;
+        d = `M${r(start.x)} ${r(start.y)}C${r(start.x + across)} ${r(start.y)} ${r(end.x - across)} ${r(end.y)} ${r(end.x)} ${r(end.y)}`;
+      } else {
+        // Under the watch: out to the gap at its left, up it, and in to the button.
+        const start = { x: title.left - 10, y: title.y };
+        end = { x: target.left - 5, y: target.y };
+        towards = { x: 1, y: 0 };
+        const gap = watch.left - 24;
+        const middle = (start.y + end.y) / 2;
+        d =
+          `M${r(start.x)} ${r(start.y)}C${r(gap + (start.x - gap) * 0.4)} ${r(start.y)} ${r(gap)} ${r(middle + (start.y - middle) * 0.45)} ${r(gap)} ${r(middle)}` +
+          `C${r(gap)} ${r(middle - (middle - end.y) * 0.55)} ${r(end.x - (end.x - gap) * 0.6)} ${r(end.y)} ${r(end.x)} ${r(end.y)}`;
+      }
+      const side = { x: -towards.y, y: towards.x };
+      const back = { x: end.x - towards.x * 11, y: end.y - towards.y * 11 };
+      const tip = `M${r(back.x + side.x * 9)} ${r(back.y + side.y * 9)}L${r(end.x)} ${r(end.y)}L${r(back.x - side.x * 9)} ${r(back.y - side.y * 9)}`;
+      if (line.getAttribute('d') !== d) line.setAttribute('d', d);
+      if (head.getAttribute('d') !== tip) head.setAttribute('d', tip);
+    }
+    window.addEventListener('resize', placeArrow);
+    showGuide();
+
+    // Drawing the recording: a filmstrip of the footage over the red of the recording, with its seconds.
+    let visible = true;
+    let lastCounted = -1;
+    let lastFrame = performance.now();
+
+    function draw() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+      }
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      context.clearRect(0, 0, width, height);
+
+      const small = width < 720;
+      const box = canvas.getBoundingClientRect();
+      const phone = camera.getBoundingClientRect();
+      // Now is where the strip comes out of the phone.
+      const here = phone.left - box.left - (small ? 6 : 10);
+      const perSecond = small ? 10 : 38;
+      const film = small ? 40 : 88;
+      const ruler = small ? 14 : 20;
+      const band = film + ruler;
+      const top = Math.round(phone.top - box.top + phone.height / 2 - band / 2);
+      const t = now();
+
+      const frameTime = performance.now();
+      const ease = still.matches ? 1 : 1 - Math.exp(-(frameTime - lastFrame) / 90);
+      lastFrame = frameTime;
+      shown += (seconds - shown) * ease;
+
+      const whole = Math.floor(t);
+      if (whole !== lastCounted) {
+        lastCounted = whole;
+        counter.textContent = timecode(t);
+      }
+      follow();
+
+      // The footage, a frame for every frame's width of it, each from where its frame starts. Under the phone it goes
+      // in, so the newest is out of sight inside it.
+      const tile = (film * 16) / 9;
+      const tileSeconds = tile / perSecond;
+      context.fillStyle = '#111';
+      context.fillRect(0, top, here + 24, film);
+      if (frames.complete && frames.naturalWidth) {
+        const source = frames.naturalWidth / frameCount;
+        for (let k = Math.floor((t - (here + tile) / perSecond) / tileSeconds); k * tileSeconds <= t; k++) {
+          const x = here - (t - k * tileSeconds) * perSecond;
+          const frame = frameAt(k * tileSeconds);
+          context.drawImage(frames, frame * source, 0, source, frames.naturalHeight, x, top, tile, film);
+          context.fillStyle = '#000';
+          context.fillRect(x - 1, top, 2, film);
+        }
+      }
+
+      // Under it, the recording's red, warming to the icon's orange in the newest seconds, marked every second.
+      const rule = top + film;
+      const warmth = context.createLinearGradient(here - 360, 0, here, 0);
+      warmth.addColorStop(0, tape);
+      warmth.addColorStop(1, ember);
+      context.fillStyle = warmth;
+      context.fillRect(0, rule, here + 24, ruler);
+
+      context.font = `600 ${small ? 10 : 12}px "Archivo Variable", system-ui, sans-serif`;
+      if ('fontStretch' in context) (context as CanvasRenderingContext2D & { fontStretch: string }).fontStretch = 'condensed';
+      context.textBaseline = 'alphabetic';
+      for (let s = Math.ceil(t - here / perSecond); s <= whole; s++) {
+        const x = here - (t - s) * perSecond;
+        const long = s % 10 === 0 ? 0.55 : s % 5 === 0 ? 0.38 : 0.22;
+        context.fillStyle = 'rgba(50, 0, 12, 0.55)';
+        context.fillRect(x - 0.5, rule, 1, ruler * long);
+        if (s % 10 === 0 && (!small || s % 20 === 0)) {
+          context.fillStyle = 'rgba(45, 0, 12, 0.8)';
+          context.fillText(timecode(s), x + 4, rule + ruler - (small ? 3 : 5));
+        }
+      }
+
+      // The clips already saved, bracketed for a moment as the recording carries them away.
+      for (let i = marks.length - 1; i >= 0; i--) {
+        const mark = marks[i];
+        const age = (frameTime - mark.at) / 1000;
+        if (age > 4.5) {
+          marks.splice(i, 1);
+          continue;
+        }
+        const left = here - (t - mark.start) * perSecond;
+        const right = here - (t - mark.end) * perSecond;
+        context.globalAlpha = age < 3.5 ? 1 : 4.5 - age;
+        context.fillStyle = 'rgba(255, 214, 10, 0.22)';
+        context.fillRect(left, top, right - left, band);
+        context.fillStyle = keep;
+        handles(left, right, top - 8, band + 16, 7);
+        context.globalAlpha = 1;
+      }
+
+      // The next save: the last however-many seconds, ending now.
+      const from = here - shown * perSecond;
+      context.strokeStyle = keep;
+      context.globalAlpha = 0.8;
+      context.lineWidth = 1.5;
+      context.setLineDash([5, 4]);
+      context.strokeRect(from, top - 8, here - from, band + 16);
+      context.setLineDash([]);
+      context.globalAlpha = 1;
+      context.fillStyle = keep;
+      context.fillText(`last ${seconds} s`, Math.max(4, from), top - 16);
+    }
+
+    // The editor's trim handles: a bar at each end, joined along the top and bottom.
+    function handles(left: number, right: number, top: number, height: number, thick: number) {
+      context.beginPath();
+      context.roundRect(left - thick, top, thick, height, 3);
+      context.roundRect(right, top, thick, height, 3);
+      context.fill();
+      context.fillRect(left, top, right - left, 3);
+      context.fillRect(left, top + height - 3, right - left, 3);
+    }
+
+    function frame() {
+      if (visible && !document.hidden) {
+        draw();
+        placeArrow();
+      }
+      requestAnimationFrame(frame);
+    }
+
+    // Off screen, the picture rests; back on, it picks up where the session has got to.
+    // The first time the demo is seen, the guide's arrow draws itself, and Save pulses until it's tapped.
+    let invited = false;
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !invited) {
+        invited = true;
+        seen = true;
+        showGuide(true);
+        save.dataset.invite = '';
+      }
+      if (still.matches) return;
+      if (visible) {
+        follow();
+        live.play().catch(() => {});
+      } else live.pause();
+    }).observe(root);
+    frames.addEventListener('load', draw);
+    document.fonts?.ready.then(draw);
+    requestAnimationFrame(frame);
+  }
+</script>

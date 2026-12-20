@@ -4,32 +4,35 @@ import { site, url } from '../site';
 const year = new Date().getFullYear();
 ---
 
-<footer class="footer">
-  <div class="wrap row">
+<footer class="wrap footer">
+  <div class="row">
     <p>© {year} {site.name}</p>
     <nav aria-label="Footer">
+      <a href={url('features/')}>Features</a>
       <a href={url('privacy/')}>Privacy</a>
-      <a href={`mailto:${site.contactEmail}`}>Contact</a>
+      <a href={url('support/')}>Support</a>
     </nav>
   </div>
-  <p class="wrap legal">
+  <p class="legal">
     Apple, Apple Watch and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries.
   </p>
 </footer>
 
 <style>
   .footer {
+    display: grid;
+    gap: 12px;
+    padding: 28px 0 48px;
     border-top: 1px solid var(--line);
-    padding: 32px 0 48px;
-    color: var(--faint);
-    font-size: 0.9rem;
+    color: var(--dim);
+    font-size: 0.875rem;
   }
 
   .row {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px;
     justify-content: space-between;
+    gap: 16px;
   }
 
   nav {
@@ -38,16 +41,14 @@ const year = new Date().getFullYear();
   }
 
   nav a {
-    color: var(--muted);
     text-decoration: none;
   }
 
   nav a:hover {
-    color: var(--text);
+    color: var(--chalk);
   }
 
   .legal {
-    margin-top: 16px;
-    font-size: 0.78rem;
+    font-size: 0.8125rem;
   }
 </style>

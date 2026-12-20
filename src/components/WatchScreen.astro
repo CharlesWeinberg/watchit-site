@@ -1,0 +1,454 @@
+---
+// The WatchIt watch app, drawn rather than photographed. It's laid out like the
+// real thing (ClipperWatch/ContentView.swift): the time, one big button, − length +, and the clip row below; or,
+// reviewing a clip, the clip above Discard, Trim and Keep. With `interactive` its buttons are real and the script in
+// Tape.astro runs them; without, it's a picture of one state.
+import Watch from './Watch.astro';
+import { url } from '../site';
+
+interface Props {
+  state: 'start' | 'save' | 'review' | 'trim';
+  interactive?: boolean;
+  seconds?: number;
+  /** What the picture shows, for screen readers, when it isn't interactive. */
+  label?: string;
+  width?: string;
+}
+
+const { state, interactive = false, seconds = 15, label, width = '200px' } = Astro.props;
+const Button = interactive ? 'button' : 'span';
+const button = (extra: Record<string, unknown> = {}) => (interactive ? { type: 'button', ...extra } : {});
+const reviewing = state === 'review' || state === 'trim';
+// The live watch starts with no clip saved yet; a picture of Save shows one already there.
+const foot = !interactive && state === 'save' ? 'last' : 'none';
+---
+
+<Watch width={width} label={label} interactive={interactive}>
+  <div class="main" hidden={reviewing} data-main>
+    <span class="clock" data-clock>9:41</span>
+    <Button class:list={['big', state === 'start' ? 'red' : 'blue']} {...button({ 'data-save': '' })}>
+      {
+        state === 'start' ? (
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="5" fill="currentColor" stroke="none" />
+          </svg>
+        ) : (
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 9H6.5A1.5 1.5 0 0 0 5 10.5v8A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 17.5 9H16M12 3v11m-3.5-3.5L12 14l3.5-3.5" />
+          </svg>
+        )
+      }
+      <span data-save-title>{state === 'start' ? 'Start recording' : `Save ${seconds} s`}</span>
+    </Button>
+    <div class="length">
+      <Button class="step" aria-label="Shorter clip" {...button({ 'data-step': '-1' })}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg>
+      </Button>
+      <span class="seconds" data-seconds>{seconds} s</span>
+      <Button class="step" aria-label="Longer clip" {...button({ 'data-step': '1' })}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg>
+      </Button>
+    </div>
+    <div class="foot" data-foot={foot}>
+      <span class="sending"><span class="spinner" aria-hidden="true"></span>Sending clip…</span>
+      <Button class="pill" {...button({ 'data-open': '' })}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor" stroke="none"></path></svg>
+        <span data-open-title>Last clip</span>
+      </Button>
+    </div>
+  </div>
+
+  <div class:list={['review', { trimming: state === 'trim' }]} hidden={!reviewing} data-review>
+    <div class="preview">
+      {
+        interactive && (
+          <video class="clip" data-review-video src={url('demo/session.mp4')} muted playsinline preload="none" />
+        )
+      }
+      <Button class="close" aria-label="Close" {...button({ 'data-close': '' })}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </Button>
+      <span class="clock" data-clock>9:41</span>
+      {!interactive && <img class="clip" src={url('demo/still.jpg')} alt="" loading="lazy" decoding="async" />}
+      <span class="review-length" data-review-seconds>{state === 'trim' ? '9 s' : `${seconds} s`}</span>
+    </div>
+    <span class="bar" aria-hidden="true"><span data-moving={state === 'trim' ? 'start' : undefined}></span></span>
+    <div class="choices">
+      <Button class="discard" aria-label="Discard" {...button({ 'data-discard': '' })}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4.5 6.5h15M9.5 6.5V4.5h5v2M6.5 6.5l1 13h9l1-13M10.5 10v6.5M13.5 10v6.5"></path>
+        </svg>
+      </Button>
+      <Button class="trim" {...button({ 'data-trim': '' })}>
+        <span data-trim-title>{state === 'trim' ? 'Start' : 'Trim'}</span>
+        {interactive && <span class="trim-length" data-trim-length hidden />}
+      </Button>
+      <Button class="keep" {...button({ 'data-keep': '' })}>Keep</Button>
+    </div>
+  </div>
+</Watch>
+
+<style>
+  .main,
+  .review {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .main {
+    padding: 4cqh 5cqw 6cqh;
+    gap: 3cqh;
+  }
+
+  .clock {
+    align-self: flex-end;
+    height: 11cqh;
+    padding-right: 6cqw;
+    font-size: 8.4cqw;
+    font-weight: 600;
+    line-height: 11cqh;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Buttons drawn on the watch are reset, then styled as the watch styles them. */
+  button {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible {
+    outline: 2.5px solid var(--keep);
+    outline-offset: 2px;
+  }
+
+  svg {
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .big {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5cqw;
+    height: 34cqh;
+    border-radius: 999px;
+    font-size: 9cqw;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    transition:
+      background-color 0.4s ease,
+      opacity 0.2s ease;
+  }
+
+  .big svg {
+    width: 10cqw;
+    height: 10cqw;
+  }
+
+  .blue {
+    background: var(--save);
+  }
+
+  .red {
+    background: #ff453a;
+  }
+
+  .big:active {
+    filter: brightness(0.85);
+  }
+
+  .big[aria-disabled='true'] {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  .length {
+    display: flex;
+    align-items: center;
+    height: 13cqh;
+  }
+
+  .step {
+    display: grid;
+    place-items: center;
+    width: 18cqw;
+    height: 13cqh;
+    border-radius: 999px;
+  }
+
+  .step:active {
+    background: #333;
+  }
+
+  .step svg {
+    width: 8cqw;
+    height: 8cqw;
+  }
+
+  .seconds {
+    flex: 1;
+    text-align: center;
+    font-size: 7.6cqw;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 20cqh;
+    margin-top: auto;
+  }
+
+  .foot > * {
+    display: none;
+  }
+
+  .foot[data-foot='sending'] .sending,
+  .foot[data-foot='review'] .pill,
+  .foot[data-foot='last'] .pill {
+    display: flex;
+  }
+
+  .sending {
+    align-items: center;
+    gap: 3cqw;
+    color: #98989d;
+    font-size: 7cqw;
+  }
+
+  .spinner {
+    width: 7cqw;
+    height: 7cqw;
+    border-radius: 50%;
+    border: 1.6px solid #48484a;
+    border-top-color: #aeaeb2;
+    animation: spin 0.9s linear infinite;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  .pill {
+    align-items: center;
+    justify-content: center;
+    gap: 2.5cqw;
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    background: #3a3a3c;
+    font-size: 7.6cqw;
+  }
+
+  .pill svg {
+    width: 6.5cqw;
+    height: 6.5cqw;
+  }
+
+  /* A clip waiting to be reviewed: yellow, with a few pulses as it arrives, so it's clear it's the next thing to tap. */
+  .foot[data-foot='review'] .pill {
+    background: var(--keep);
+    color: #000;
+    font-weight: 600;
+    animation: nudge 1.6s ease-out 3;
+  }
+
+  @keyframes nudge {
+    from {
+      box-shadow: 0 0 0 0 rgba(255, 214, 10, 0.7);
+    }
+    to {
+      box-shadow: 0 0 0 4cqw rgba(255, 214, 10, 0);
+    }
+  }
+
+  /* Save, from when the front page's watch comes into view until it's tapped: a pulse every few seconds, like Review
+     clip's, so it's clear the watch can be tapped. */
+  .big[data-invite] {
+    animation: invite 2.8s ease-out 1.4s infinite;
+  }
+
+  @keyframes invite {
+    from {
+      box-shadow: 0 0 0 0 rgba(61, 139, 247, 0.75);
+    }
+    55%,
+    to {
+      box-shadow: 0 0 0 5cqw rgba(61, 139, 247, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .foot[data-foot='review'] .pill,
+    .big[data-invite] {
+      animation: none;
+    }
+  }
+
+  /* Reviewing a clip: the clip fills the top, the choices sit along the bottom. */
+  .preview {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 56cqh;
+    background: #161618;
+  }
+
+  /* The clip, playing: the live watch plays the clip saved, and the pictures show a frame of the same footage. */
+  .clip {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .preview .clock {
+    position: absolute;
+    top: 4cqh;
+    right: 0;
+  }
+
+  .close {
+    position: absolute;
+    top: 5cqh;
+    left: 7cqw;
+    display: grid;
+    place-items: center;
+    width: 15cqw;
+    height: 15cqw;
+    border-radius: 50%;
+    background: rgba(120, 120, 128, 0.5);
+  }
+
+  .close svg {
+    width: 7cqw;
+    height: 7cqw;
+  }
+
+  .review-length {
+    position: absolute;
+    bottom: 3cqh;
+    padding: 0.4cqh 5cqw;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.6);
+    font-size: 7cqw;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The thin bar under the clip: the part kept, in yellow. */
+  .bar {
+    height: 1.4cqh;
+    margin: 2.5cqh 6cqw;
+    border-radius: 99px;
+    background: #3a3a3c;
+  }
+
+  .bar span {
+    position: relative;
+    display: block;
+    height: 100%;
+    margin-inline: 8%;
+    border-radius: inherit;
+    background: var(--keep);
+  }
+
+  /* While trimming, the end being moved has a white handle, as on the watch. */
+  .bar [data-moving]::before {
+    content: '';
+    position: absolute;
+    top: -1.6cqh;
+    bottom: -1.6cqh;
+    width: 1.6cqw;
+    border-radius: 99px;
+    background: #fff;
+  }
+
+  .bar [data-moving='start']::before {
+    left: -0.8cqw;
+  }
+
+  .bar [data-moving='end']::before {
+    right: -0.8cqw;
+  }
+
+  .trimming .bar span {
+    margin-left: 40%;
+  }
+
+  .choices {
+    display: flex;
+    gap: 2.5cqw;
+    padding: 0 4cqw;
+    height: 24cqh;
+  }
+
+  .choices > * {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    border-radius: 8cqw;
+    font-size: 7.4cqw;
+    font-weight: 500;
+  }
+
+  .discard {
+    background: rgba(255, 69, 58, 0.28);
+    color: #ff6961;
+  }
+
+  .discard svg {
+    width: 9cqw;
+    height: 9cqw;
+    stroke-width: 1.8;
+  }
+
+  .trim {
+    background: #2c2c2e;
+    color: #8e8e93;
+    cursor: default;
+    line-height: 1.15;
+  }
+
+  button.trim {
+    color: var(--chalk);
+    cursor: pointer;
+  }
+
+  .trim-length {
+    font-size: 6cqw;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .trimming .trim {
+    background: rgba(255, 214, 10, 0.24);
+    color: var(--keep);
+  }
+
+  .keep {
+    background: rgba(50, 215, 75, 0.24);
+    color: var(--green);
+  }
+</style>

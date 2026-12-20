@@ -1,0 +1,24 @@
+---
+// How every page ends: where to get WatchIt and what it needs.
+import StoreLink from './StoreLink.astro';
+---
+
+<section class="wrap get" aria-labelledby="get">
+  <h2 id="get" class="display">Get WatchIt</h2>
+  <p>For iPhone with iOS 17 or later, and Apple Watch with watchOS 10 or later.</p>
+  <StoreLink />
+</section>
+
+<style>
+  .get {
+    display: grid;
+    justify-items: start;
+    gap: 20px;
+    padding: var(--section) 0 clamp(64px, 9vw, 120px);
+  }
+
+  p {
+    margin-bottom: 12px;
+    color: var(--mist);
+  }
+</style>

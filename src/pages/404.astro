@@ -1,0 +1,44 @@
+---
+// What GitHub Pages shows for an address that isn't on the site.
+import Base from '../layouts/Base.astro';
+import { url } from '../site';
+---
+
+<Base title="Page not found" description="This page isn't on the WatchIt site.">
+  <section class="wrap missing" aria-labelledby="title">
+    <h1 id="title" class="display">Nothing here.</h1>
+    <p class="lede">This page isn’t on the site. It may have moved when the site changed.</p>
+    <ul>
+      <li><a href={url()}>Go to the front page</a></li>
+      <li><a href={url('features/')}>See every feature</a></li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .missing {
+    display: grid;
+    gap: 28px;
+    padding: clamp(48px, 8vw, 120px) 0 var(--section);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    font-weight: 600;
+    text-decoration-color: var(--tape);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  a:hover {
+    text-decoration-color: var(--chalk);
+  }
+</style>
