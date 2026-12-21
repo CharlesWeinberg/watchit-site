@@ -485,8 +485,11 @@ const startSeconds = site.demoSeconds;
     const counter = find('[data-counter]');
     const hint = find('[data-hint]');
     const list = find('[data-kept]');
-    // Where the page goes once the first clip is kept: what's done with it next, further down.
-    const after = document.querySelector<HTMLElement>('[data-after-save]');
+    // Where the page goes once the first clip is kept: what's done with it next, further down, centred on the editor
+    // playing, which is what catches the eye; on a phone its words are just above.
+    const after =
+      document.querySelector<HTMLElement>('[data-after-save] .phone') ??
+      document.querySelector<HTMLElement>('[data-after-save]');
     let movedOn = false;
     const said = find('[data-said]');
     const style = getComputedStyle(document.documentElement);
