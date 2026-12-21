@@ -18,7 +18,7 @@ const editVideo = existsSync('public/demo/edit.mp4') ? url('demo/edit.mp4') : un
 <Base page="home">
   <section class="hero" aria-labelledby="title">
     <div class="wrap intro">
-      <h1 id="title" class="display">Always rolling.<br />Keep the good ones.</h1>
+      <h1 id="title" class="display"><span>Always rolling.</span> <span>Keep the good ones.</span></h1>
       <div class="pitch">
         <p class="lede">
           Set your iPhone down and let it film the whole session. When something goes right, tap Save on your Apple
@@ -114,7 +114,8 @@ const editVideo = existsSync('public/demo/edit.mp4') ? url('demo/edit.mp4') : un
     padding-top: clamp(24px, 3.6vw, 52px);
   }
 
-  .hero h1 {
+  .hero h1 span {
+    display: block;
     text-wrap: balance;
   }
 
@@ -297,6 +298,29 @@ const editVideo = existsSync('public/demo/edit.mp4') ? url('demo/edit.mp4') : un
 
     .row > span:empty {
       display: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .steps {
+      gap: 40px;
+    }
+
+    .steps :global(.watch) {
+      --w: 96px !important;
+      grid-row: 2;
+    }
+
+    .steps h3 {
+      align-self: center;
+    }
+
+    .steps p {
+      grid-column: 1 / -1;
+    }
+
+    .who h2 {
+      font-size: clamp(1.75rem, 1rem + 3.4vw, 2.2rem);
     }
   }
 </style>

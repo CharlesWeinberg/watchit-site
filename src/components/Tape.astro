@@ -228,7 +228,7 @@ const startSeconds = site.demoSeconds;
   }
 
   /* Before the first clip is kept: what to tap next, the title in Save's blue, with an arrow drawn from it to the
-     button on the watch. It walks through Save, Review clip and Keep, drawing itself again at each. */
+     button on the watch. It walks through Save, WatchIt and Keep, drawing itself again at each. */
   .demo {
     position: relative;
   }
@@ -248,6 +248,16 @@ const startSeconds = site.demoSeconds;
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.02em;
+  }
+
+  /* On the narrowest phones the column beside the watch is short of room: the title keeps to one line, a little
+     narrower, rather than leave a word alone. */
+  @media (max-width: 374px) {
+    .try {
+      font-size: 1.5rem;
+      font-stretch: 112%;
+      white-space: nowrap;
+    }
   }
 
   .guide {
@@ -543,7 +553,7 @@ const startSeconds = site.demoSeconds;
       else if (clip.state === 'sending') foot.dataset.foot = 'sending';
       else {
         foot.dataset.foot = clip.state === 'waiting' ? 'review' : 'last';
-        openTitle.textContent = clip.state === 'waiting' ? 'Review clip' : 'Last clip';
+        openTitle.textContent = clip.state === 'waiting' ? 'WatchIt' : 'Last clip';
       }
     }
 
@@ -856,12 +866,12 @@ const startSeconds = site.demoSeconds;
       }
     });
 
-    // The guide: what to tap next, and an arrow from its words to the button. Save, then Review clip once the clip
+    // The guide: what to tap next, and an arrow from its words to the button. Save, then WatchIt once the clip
     // is on the watch, then Keep; trimming is left to whoever wants it.
     type Step = 'save' | 'wait' | 'review' | 'keep' | 'done';
     const steps: Partial<Record<Step, { title: string; text: string; target: string }>> = {
       save: { title: 'Try it', text: 'Tap Save on the watch to keep what just happened.', target: '[data-save]' },
-      review: { title: 'Review it', text: 'It’s on your wrist. Tap Review clip to watch it.', target: '[data-open]' },
+      review: { title: 'Watch it', text: 'It’s on your wrist. Tap WatchIt to play it.', target: '[data-open]' },
       keep: { title: 'Keep it', text: 'Tap Keep to put it in your Photos.', target: '[data-keep]' },
     };
     let step: Step = 'save';
@@ -896,7 +906,7 @@ const startSeconds = site.demoSeconds;
       placeArrow();
     }
 
-    // From the guide's title round to the button: from the left for Save and Review clip, from below for Keep.
+    // From the guide's title round to the button: from the left for Save and WatchIt, from below for Keep.
     function placeArrow() {
       const words = steps[step];
       const button = words && root.querySelector<HTMLElement>(words.target);

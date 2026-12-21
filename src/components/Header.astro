@@ -69,4 +69,22 @@ const { page } = Astro.props;
     text-decoration-thickness: 2px;
     text-underline-offset: 6px;
   }
+
+  @media (max-width: 400px) {
+    .header {
+      gap: 12px;
+    }
+
+    nav {
+      gap: 16px;
+    }
+  }
+
+  /* On the narrowest phones the name, Features and the App Store pill don't fit on one line. The pill goes: the same
+     button is the first thing under the headline. */
+  @media (max-width: 374px) {
+    nav :global(.store) {
+      display: none;
+    }
+  }
 </style>

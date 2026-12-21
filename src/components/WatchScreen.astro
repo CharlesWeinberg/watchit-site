@@ -53,7 +53,8 @@ const foot = !interactive && state === 'save' ? 'last' : 'none';
     <div class="foot" data-foot={foot}>
       <span class="sending"><span class="spinner" aria-hidden="true"></span>Sending clip…</span>
       <Button class="pill" {...button({ 'data-open': '' })}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor" stroke="none"></path></svg>
+        <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor" stroke="none"></path></svg>
+        <span class="mark" aria-hidden="true"></span>
         <span data-open-title>Last clip</span>
       </Button>
     </div>
@@ -267,12 +268,31 @@ const foot = !interactive && state === 'save' ? 'last' : 'none';
     height: 6.5cqw;
   }
 
-  /* A clip waiting to be reviewed: yellow, with a few pulses as it arrives, so it's clear it's the next thing to tap. */
+  /* The app's watch, as on the real button: the logo's own shape, in the button's colour. */
+  .mark {
+    display: none;
+    width: calc(9.6cqw * 191 / 256);
+    height: 9.6cqw;
+    background: currentColor;
+    -webkit-mask: url('../assets/mark.png') center / contain no-repeat;
+    mask: url('../assets/mark.png') center / contain no-repeat;
+  }
+
+  /* A clip waiting to be reviewed: WatchIt, with the logo, in yellow, with a few pulses as it arrives, so it's clear
+     it's the next thing to tap. */
   .foot[data-foot='review'] .pill {
     background: var(--keep);
     color: #000;
     font-weight: 600;
     animation: nudge 1.6s ease-out 3;
+  }
+
+  .foot[data-foot='review'] .play {
+    display: none;
+  }
+
+  .foot[data-foot='review'] .mark {
+    display: block;
   }
 
   @keyframes nudge {
