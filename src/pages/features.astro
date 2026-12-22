@@ -86,12 +86,13 @@ const plans = [
   { feature: 'Review clips on your watch: keep, discard, trim both ends', free: true, pro: true },
   { feature: 'Recent clips on your watch: watch again, trim, tag', free: true, pro: true },
   { feature: 'Star, tags and tag groups', free: true, pro: true },
-  { feature: 'Trim, slow motion, cut out parts in the editor', free: true, pro: true },
+  { feature: 'Trim, split, slow a whole clip, cut out parts, zoom by hand', free: true, pro: true },
   { feature: 'Home: your sessions and search by tag', free: true, pro: true },
   { feature: 'Make and save your own edits', free: 'With a small WatchIt mark', pro: 'No mark' },
   { feature: 'Auto Trim', free: 'Try it', pro: true },
   { feature: 'Mixes from every session', free: 'Try it', pro: true },
   { feature: 'Auto Zoom', free: 'Try it', pro: true },
+  { feature: 'Slow-mo on just the moment, and slow-mo replay', free: 'Try it', pro: true },
   { feature: 'Vertical 9:16 edits', free: 'Try it', pro: true },
   { feature: 'Clean up copies', free: 'See them', pro: true },
 ];
@@ -115,7 +116,7 @@ const faqs = [
   },
   {
     q: 'What does Pro add?',
-    a: 'Auto Trim, which trims every clip to the action the way you trim and zooms in where you’re far off; mixes of your best clips from every session, by tag, star and when, about as long as you want; Auto Zoom; saving vertical 9:16 edits; Clean up copies, which finds clips saved twice; and edits saved without the small WatchIt mark. Everything else is free, and you can try each Pro feature on your own clips before buying: only saving asks for Pro. Pro is a one-time purchase, shared with your family through Family Sharing.',
+    a: 'Auto Trim, which trims every clip to the action the way you trim and zooms in where you’re far off; mixes of your best clips from every session, by tag, star and when, about as long as you want; Auto Zoom; slow-mo on just the moment, and slow-mo replay; saving vertical 9:16 edits; Clean up copies, which finds clips saved twice; and edits saved without the small WatchIt mark. Everything else is free, and you can try each Pro feature on your own clips before buying: only saving asks for Pro. Pro is a one-time purchase, shared with your family through Family Sharing.',
   },
   {
     q: 'What do I need?',
@@ -222,11 +223,12 @@ const faqs = [
     <p class="lede">A simple editor that does what you need and nothing you don’t.</p>
     <ul class="points">
       <li><strong>Pick, order, preview.</strong> Tick clips in or out, drag them into order, and watch the whole edit.</li>
-      <li><strong>Quick Edit</strong> plays the edit large, clip after clip, so you can take one out, trim it or star it as you watch.</li>
+      <li><strong>Tap a clip</strong> to watch it large and change it, or play on through the whole edit, taking clips out, trimming and starring as you watch.</li>
       <li><strong>Auto Trim</strong> <span class="pro">Pro</span> trims every clip to the action the way you trim, and zooms in on the clips where you start far off. Watch it through, then give every clip half a second more or less before or after with a tap.</li>
       <li><strong>Mixes</strong> <span class="pro">Pro</span> pull your starred clips from every session, by tag and when, into a highlight reel that ends on your best, best first, as filmed or at random, about as long as you want: from 15 seconds to 3 minutes, or all of it. Not enough starred clips to fill the time? Your tagged clips fill the rest.</li>
-      <li><strong>Trim, slow down, zoom in, or cut out the best part</strong> as a clip of its own. Pinch a clip to zoom in on just the part you want, all the way through. A yellow line on each clip's picture shows how much of it is used.</li>
-      <li><strong>Slow-mo replay</strong> plays a clip, then its moment again slowed down, the way sport on TV shows it twice. Turn a clip's sound off, or every clip's, to put music to it later.</li>
+      <li><strong>Trim, slow down, zoom in, or cut out the best part</strong> as a clip of its own. Zoom in by hand on just the part you want, like cropping a photo. A yellow line on each clip's picture shows how much of it is used.</li>
+      <li><strong>Slow-mo on just the trick</strong> <span class="pro">Pro</span> finds the moment and slows only that, with the rest at full speed.</li>
+      <li><strong>Slow-mo replay</strong> <span class="pro">Pro</span> plays a clip, then its moment again slowed down, the way sport on TV shows it twice. Turn a clip's sound off, or every clip's, to put music to it later.</li>
       <li><strong>Show your tags in the video:</strong> each clip's tags, like Kickflip, over its start in the saved edit.</li>
       <li><strong>Auto Zoom</strong> <span class="pro">Pro</span> zooms in on you when you're far off, even with the 0.5× lens, and out as you come close. Choose how far in and how fast, pan to follow, pick who to follow, or pinch to frame it yourself.</li>
       <li><strong>Vertical edits</strong> <span class="pro">Pro</span> make the whole edit 9:16 for Reels, TikTok and Shorts with one tap, the picture following whoever's in each clip.</li>
