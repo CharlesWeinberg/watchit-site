@@ -44,8 +44,9 @@ After that, every change pushed to `main` is published by itself.
 
 - [x] **Contact email:** `contactEmail` in `src/site.ts`, support@getwatchit.app. The footer and the privacy page use it.
 - [x] **Privacy date:** `updated` at the top of `src/pages/privacy.astro`.
-- [ ] **App Store link:** once WatchIt is live, put its App Store address in `appStoreUrl` in `src/site.ts`. "Coming
-      soon" then becomes a link. Apple asks that its official "Download on the App Store" badge be used for it:
+- [ ] **App Store link:** once WatchIt is live, put its App Store address in `appStoreUrl` in `src/site.ts`. "Try the
+      beta" then becomes the App Store link, and the beta section at the foot of the front and features pages goes back
+      to Get WatchIt. Until then, beta requests go by email to `betaEmail` in the same file. Apple asks that its official "Download on the App Store" badge be used for it:
       https://developer.apple.com/app-store/marketing/guidelines/
 - [ ] **Check the features:** the site shows everything built so far, including some not yet tried on a real phone
       (see `TODO.md` in the app). Take out anything that won't be in the first release.

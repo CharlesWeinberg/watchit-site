@@ -1,14 +1,16 @@
 ---
-import { site } from '../site';
+import { isLive, site, url } from '../site';
 
 interface Props {
   small?: boolean;
+  /** Whether this page has the beta section itself (GetWatchIt), so the button goes down to it, not to the front page's. */
+  here?: boolean;
 }
 
-const { small = false } = Astro.props;
-const isLive = site.appStoreUrl !== '';
+const { small = false, here = false } = Astro.props;
 // Once the app is live, Apple asks for its official "Download on the App Store" badge on the link:
 // https://developer.apple.com/app-store/marketing/guidelines/
+// Until then, it's the way to the beta: the section at the foot of the page that says how to ask for it.
 ---
 
 {
@@ -17,9 +19,9 @@ const isLive = site.appStoreUrl !== '';
       {small ? 'Download' : 'Download on the App Store'}
     </a>
   ) : (
-    <span class:list={['store', 'soon', { small }]} aria-disabled="true">
-      {small ? 'Coming soon' : 'Coming soon to the App Store'}
-    </span>
+    <a class:list={['store', { small }]} href={here ? '#beta' : url('#beta')}>
+      Try the beta
+    </a>
   )
 }
 
@@ -40,13 +42,6 @@ const isLive = site.appStoreUrl !== '';
 
   a.store:hover {
     background: #fff;
-  }
-
-  .soon {
-    background: transparent;
-    color: var(--chalk);
-    box-shadow: inset 0 0 0 1.5px var(--dim);
-    cursor: default;
   }
 
   .small {

@@ -1,13 +1,37 @@
 ---
-// How every page ends: where to get WatchIt and what it needs.
+// How every page ends: where to get WatchIt and what it needs. Until it's in the App Store, that's the TestFlight beta,
+// for the people sent here to try it: how to ask, and what happens next.
 import StoreLink from './StoreLink.astro';
+import { betaRequest, isLive, site } from '../site';
 ---
 
-<section class="wrap get" aria-labelledby="get">
-  <h2 id="get" class="display">Get WatchIt</h2>
-  <p>For iPhone with iOS 17 or later, and Apple Watch with watchOS 10 or later.</p>
-  <StoreLink />
-</section>
+{
+  isLive ? (
+    <section class="wrap get" aria-labelledby="get">
+      <h2 id="get" class="display">Get WatchIt</h2>
+      <p>For iPhone with iOS 17 or later, and Apple Watch with watchOS 10 or later.</p>
+      <StoreLink />
+    </section>
+  ) : (
+    <section class="wrap get" id="beta" aria-labelledby="get">
+      <h2 id="get" class="display">Try the beta</h2>
+      <p class="lede">
+        WatchIt isn’t in the App Store yet. Try it free before it is, through TestFlight, Apple’s app for trying apps
+        early.
+      </p>
+      <ol class="steps">
+        <li>Ask for an invite. The button opens an email to us, ready to send.</li>
+        <li>An email from TestFlight comes back. Open it on your iPhone and tap Accept, then Install.</li>
+        <li>WatchIt goes on your Apple Watch too. Film a session, then tell us what works and what doesn’t.</li>
+      </ol>
+      <a class="store" href={betaRequest}>Request beta access</a>
+      <p class="fine">
+        Or write to <a href={`mailto:${site.betaEmail}`}>{site.betaEmail}</a>. WatchIt needs an iPhone with iOS 17 or
+        later. Saving from your wrist needs an Apple Watch with watchOS 10 or later.
+      </p>
+    </section>
+  )
+}
 
 <style>
   .get {
@@ -15,10 +39,61 @@ import StoreLink from './StoreLink.astro';
     justify-items: start;
     gap: 20px;
     padding: var(--section) 0 clamp(64px, 9vw, 120px);
+    scroll-margin-top: 24px;
   }
 
   p {
     margin-bottom: 12px;
     color: var(--mist);
+  }
+
+  .lede {
+    max-width: 34em;
+    margin-bottom: 0;
+  }
+
+  .steps {
+    display: grid;
+    gap: 10px;
+    max-width: 34em;
+    margin: 0 0 16px;
+    padding-left: 1.4em;
+    color: var(--soft);
+  }
+
+  .steps li::marker {
+    color: var(--tape);
+    font-weight: 750;
+  }
+
+  /* The same pill as the App Store button it stands in for. */
+  .store {
+    display: inline-flex;
+    align-items: center;
+    min-height: 54px;
+    padding: 0 26px;
+    border-radius: 999px;
+    background: var(--chalk);
+    color: var(--ink);
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .store:hover {
+    background: #fff;
+  }
+
+  .fine {
+    max-width: 34em;
+    margin-top: 4px;
+    font-size: 0.9375rem;
+  }
+
+  .fine a {
+    color: var(--chalk);
+    text-decoration: underline;
+    text-decoration-color: var(--tape);
+    text-underline-offset: 4px;
   }
 </style>

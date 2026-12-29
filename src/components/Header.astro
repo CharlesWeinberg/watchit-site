@@ -18,7 +18,7 @@ const { page } = Astro.props;
   </a>
   <nav aria-label="Main">
     <a href={url('features/')} aria-current={page === 'features' ? 'page' : undefined}>Features</a>
-    <StoreLink small />
+    <StoreLink small here={page === 'home' || page === 'features'} />
   </nav>
 </header>
 
