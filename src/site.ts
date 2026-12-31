@@ -11,7 +11,7 @@ export const site = {
   // The address people write to for help and privacy questions.
   contactEmail: 'support@getwatchit.app',
   // Where requests to try the TestFlight beta go, until the app is in the App Store.
-  betaEmail: 'hello@getwatchit.app',
+  betaEmail: 'support@getwatchit.app',
   // How long a save is on the front page's watch to start with, which its − and + change from there.
   demoSeconds: 5,
 };
